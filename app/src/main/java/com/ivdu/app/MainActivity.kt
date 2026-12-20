@@ -167,19 +167,79 @@ private fun DeutivApp() {
 }
 @Composable
 private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Modifier) {
-    val annotated = buildAnnotatedString {
-        val latin = Regex("[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9_-]*")
-        var cursor = 0
-        latin.findAll(value).forEach { match ->
-            append(value.substring(cursor, match.range.first))
-            withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, background = MaterialTheme.colorScheme.primaryContainer, fontWeight = FontWeight.SemiBold)) { append(match.value) }
-            cursor = match.range.last + 1
-        }
-        append(value.substring(cursor))
-    }
-    Text(annotated, modifier = modifier.fillMaxWidth(), lineHeight = 28.sp, textAlign = TextAlign.Start, style = MaterialTheme.typography.bodyLarge.copy(textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
+    Text(value, modifier = modifier.fillMaxWidth(), lineHeight = 29.sp, textAlign = TextAlign.Start,
+        style = MaterialTheme.typography.bodyLarge.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default,
+            textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
 }
 
+private data class GrammarFrame(val formula: String, val fa: String, val en: String)
+
+private fun grammarFrame(title: String): GrammarFrame? {
+    val t = title.lowercase()
+    return when {
+        "dative pronouns" in t -> GrammarFrame("فاعل + فعل داتیوساز + متمم Dativ", "فعل‌هایی مانند helfen و danken شخص دریافت‌کننده را در داتیو می‌آورند.", "Dative verbs assign the recipient to the dative case.")
+        "perfekt" in t -> GrammarFrame("فاعل + haben / sein (صرف‌شده) + ... + Partizip II", "فعل کمکی در جایگاه دوم و Partizip II در انتهای جمله قرار می‌گیرد.", "The auxiliary is in position 2; Partizip II goes at the end.")
+        "separable verbs" in t -> GrammarFrame("فاعل + بنِ صرف‌شده + ... + پیشوند", "در جملهٔ اصلی پیشوند جدا می‌شود؛ با فعل مُدال، مصدر کامل در انتها می‌آید.", "The prefix moves to the end of a main clause; after a modal, keep the infinitive together.")
+        "weil-clauses" in t -> GrammarFrame("جملهٔ اصلی, weil + فاعل + ... + فعل صرف‌شده", "در جملهٔ وابسته با weil، فعل صرف‌شده به انتهای همان جمله می‌رود.", "A weil-clause sends its conjugated verb to the clause-final position.")
+        "demonstrative" in t || "dieser and dative" in t -> GrammarFrame("dieser / diese / dieses + اسم", "پسوند ضمیر اشاره با جنس، شمار و حالت دستوری اسم هماهنگ می‌شود.", "The demonstrative ending agrees with gender, number and case.")
+        "welcher" in t -> GrammarFrame("welch- + پسوند مطابق جنس، شمار و حالت اسم", "welcher برای انتخاب از میان گزینه‌هاست؛ was für ein برای پرسیدن نوع است.", "Welcher asks which one; was für ein asks what kind.")
+        "comparative" in t || "superlative" in t -> GrammarFrame("صفت + -er + als  |  so + صفت + wie  |  am + -(e)sten", "برای برتری از als، برای برابری از so … wie و برای عالی از am … sten استفاده کن.", "Use -er + als, so … wie, and am … sten.")
+        "nationalities" in t -> GrammarFrame("کشور → صفت ملیت → نام شخص", "نام کشور، صفت ملیت و نام فرد شکل و قواعد بزرگ‌نویسی متفاوتی دارند.", "Country names, nationality adjectives and people nouns follow different formation and capitalization patterns.")
+        "präteritum" in t -> GrammarFrame("فاعل + فعل در Präteritum + ادامهٔ جمله", "فعل صرف‌شده در جملهٔ اصلی در جایگاه دوم قرار می‌گیرد.", "The conjugated Präteritum verb occupies position 2 in a main clause.")
+        "giving advice" in t -> GrammarFrame("فاعل + sollte(n) + ... + مصدر", "برای توصیه، sollte صرف می‌شود و فعل اصلی به صورت مصدر در انتهای جمله می‌آید.", "Conjugate sollte; place the main verb infinitive at the end.")
+        "opposites of adjectives" in t -> GrammarFrame("فاعل + sein / aussehen + صفت", "صفت پس از sein یا aussehen پسوند نمی‌گیرد؛ پیش از اسم، پسوند لازم است.", "Predicative adjectives have no ending; attributive adjectives do.")
+        "two-way prepositions" in t || "an, in, auf" in t -> GrammarFrame("Wo? + Dativ  →  Wohin? + Akkusativ", "مکان ثابت داتیو می‌گیرد؛ مقصد و تغییر مکان آکوزاتیو می‌گیرد.", "Use dative for location and accusative for destination.")
+        "position and placement" in t -> GrammarFrame("liegen / stehen / sitzen + Dativ  ↔  legen / stellen / setzen + Akkusativ", "فعل‌های اول وضعیت را نشان می‌دهند؛ فعل‌های دوم جابه‌جایی به محل را.", "Position verbs describe where something is; placement verbs describe moving it.")
+        "possessive determiner euer" in t -> GrammarFrame("euer- + پسوندِ جنس / شمار / حالت", "euer هنگام گرفتن بعضی پسوندها به eur- تبدیل می‌شود؛ مانند eure و eurem.", "The stem euer- loses its second e before some endings.")
+        "indefinite pronouns" in t -> GrammarFrame("einer / eine / eins / welche", "ضمیر نامعین می‌تواند جای اسم تکراری را بگیرد و جنس و حالت آن را حفظ کند.", "An indefinite pronoun replaces a repeated noun while preserving gender and case.")
+        "konjunktiv ii" in t -> GrammarFrame("hätte / könnte / wäre + ...", "برای خواسته، درخواست مؤدبانه یا موقعیت فرضی از Konjunktiv II استفاده می‌شود.", "Konjunktiv II expresses wishes, polite requests and hypothetical situations.")
+        "reflexive verbs" in t -> GrammarFrame("فاعل + فعل + ضمیر انعکاسی + ...", "ضمیر انعکاسی با فاعل هماهنگ می‌شود؛ حالت آن را ساختار فعل تعیین می‌کند.", "The reflexive pronoun agrees with the subject; the verb pattern determines its case.")
+        "time expressions" in t -> GrammarFrame("seit + Dativ  |  während + Genitiv  |  in + Dativ", "seit بازهٔ ادامه‌دار، während هم‌زمانی و in فاصلهٔ زمانی را نشان می‌دهد.", "Use seit for a continuing period, während for during, and in for an interval.")
+        "verbs with prepositions" in t || "fixed verb-preposition" in t -> GrammarFrame("فعل + حرف اضافهٔ ثابت + حالت دستوری", "فعل و حرف اضافه را با هم حفظ کن؛ حرف اضافه حالت متمم را تعیین می‌کند.", "Learn the verb and its fixed preposition together; the preposition determines case.")
+        "word formation" in t -> GrammarFrame("مصدر / بن فعل + پسوند اسم‌ساز → اسم", "اسم ساخته‌شده با حرف بزرگ نوشته می‌شود و آرتیکل مخصوص خودش را دارد.", "A derived noun is capitalized and has its own gender and article.")
+        "ohne +" in t -> GrammarFrame("mit + Dativ  |  ohne + Akkusativ", "mit داتیو و ohne آکوزاتیو می‌گیرد؛ آرتیکل و ضمیر نیز باید تغییر کنند.", "Mit governs dative; ohne governs accusative.")
+        "modal verbs" in t -> GrammarFrame("فاعل + فعل مُدالِ صرف‌شده + ... + مصدر", "فعل مُدال در Präteritum صرف می‌شود و مصدر فعل اصلی در انتهای جمله می‌آید.", "Conjugate the modal in Präteritum and place the main infinitive at the end.")
+        "deshalb" in t -> GrammarFrame("Deshalb + فعل صرف‌شده + فاعل + ...", "اگر deshalb ابتدای جمله بیاید، فعل صرف‌شده بلافاصله پس از آن قرار می‌گیرد.", "When deshalb starts the clause, it is followed by the finite verb.")
+        "bis" in t || "von ..." in t -> GrammarFrame("von + Dativ ... bis + زمان  |  bis zu + Dativ + اسم", "برای بیان بازه از von … bis استفاده کن؛ bis zu پیش از اسم داتیو می‌گیرد.", "Use von … bis for a range; bis zu before a noun governs dative.")
+        "adjective endings" in t -> GrammarFrame("آرتیکل + صفتِ صرف‌شده + اسم", "پسوند صفت را با توجه به جنس، شمار، حالت و نوع آرتیکل انتخاب کن.", "Choose the adjective ending from gender, number, case and article type.")
+        "dann and" in t -> GrammarFrame("Dann + فعل صرف‌شده + فاعل + ...", "اگر dann ابتدای جمله باشد، فعل در جایگاه دوم و فاعل پس از آن می‌آید.", "When dann starts the clause, the finite verb remains in position 2.")
+        "verbs with dative and accusative" in t -> GrammarFrame("فاعل + فعل + Dativ (به چه کسی؟) + Akkusativ (چه چیزی؟)", "گیرنده در داتیو و چیزِ منتقل‌شده در آکوزاتیو می‌آید.", "The recipient is dative; the thing transferred is accusative.")
+        "aus + dative" in t -> GrammarFrame("aus + Dativ", "aus برای مبدأ از داخل و جنس/مادهٔ سازنده به‌کار می‌رود و داتیو می‌گیرد.", "Aus expresses origin from inside and material; it governs dative.")
+        "über + accusative" in t -> GrammarFrame("über + Akkusativ", "وقتی über به معنی «دربارهٔ موضوعی» باشد، متمم آن آکوزاتیو است.", "Über meaning about a topic governs accusative.")
+        "genitive" in t -> GrammarFrame("مالک + Genitiv  |  des / der + اسم", "گنیتیو مالکیت یا وابستگی را نشان می‌دهد؛ اسم مذکر و خنثی معمولاً s یا es می‌گیرد.", "Genitive marks possession; masculine and neuter nouns commonly take -s or -es.")
+        "lassen:" in t -> GrammarFrame("فاعل + lassen (صرف‌شده) + مفعول + مصدر", "وقتی انجام کاری را به دیگری می‌سپاریم، lassen صرف می‌شود و فعل اصلی در انتها می‌آید.", "Use conjugated lassen plus an object and the main infinitive at the end.")
+        "indirect questions" in t -> GrammarFrame("جملهٔ اصلی + , + کلمهٔ پرسشی + فاعل + ... + فعل", "در پرسش غیرمستقیم، فعل به انتهای جملهٔ وابسته می‌رود و ویرگول لازم است.", "An indirect W-question sends the finite verb to the end.")
+        "yes/no indirect" in t -> GrammarFrame("جملهٔ اصلی + , ob + فاعل + ... + فعل", "برای پرسش غیرمستقیم بله/خیر از ob استفاده کن؛ فعل به انتها می‌رود.", "Use ob for an indirect yes/no question; the finite verb goes to the end.")
+        "possessive forms" in t -> GrammarFrame("dein- / Ihr- + پسوندِ اسم", "dein برای du و Ihr برای خطاب رسمی Sie است؛ پسوند با اسم هماهنگ می‌شود.", "Dein belongs to du; Ihr is the formal possessive for Sie.")
+        "wem and wen" in t -> GrammarFrame("Wem? → Dativ  |  Wen? → Akkusativ", "Wem دربارهٔ شخص در داتیو و wen دربارهٔ شخص در آکوزاتیو می‌پرسد.", "Wem asks for a dative person; wen asks for an accusative person.")
+        "passive" in t -> GrammarFrame("فاعلِ دریافت‌کننده + werden (صرف‌شده) + ... + Partizip II", "در مجهول زمان حال، werden صرف می‌شود و Partizip II در انتهای جمله می‌آید.", "Present passive uses conjugated werden and a final Partizip II.")
+        "wo(r)-" in t -> GrammarFrame("wo(r) + حرف اضافه؟  →  da(r) + حرف اضافه", "برای چیزها از wo(r)- و da(r)- استفاده کن؛ دربارهٔ اشخاص، حرف اضافه + wen/wem می‌آید.", "Use wo(r)- to ask about things and da(r)- to refer back; ask about people with preposition + wen/wem.")
+        "für +" in t -> GrammarFrame("für + Akkusativ", "für مدت برنامه‌ریزی‌شده را بیان می‌کند و آکوزاتیو می‌گیرد؛ آن را با seit اشتباه نگیر.", "Für describes a bounded duration and governs accusative; distinguish it from seit.")
+        else -> null
+    }
+}
+
+@Composable
+private fun GrammarStructureCard(title: String, fa: Boolean) {
+    val frame = grammarFrame(title) ?: return
+    Card(Modifier.fillMaxWidth().padding(top = 12.dp), shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.62f))) {
+        Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text(if (fa) "قالب و ساختار گرامری" else "Grammar structure", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Text(frame.formula, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, textDirection = TextDirection.ContentOrLtr, lineHeight = 24.sp)
+            Text(if (fa) frame.fa else frame.en, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default), lineHeight = 25.sp)
+        }
+    }
+}
+
+@Composable
+private fun ExampleCard(example: String, fa: Boolean) {
+    Card(Modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f))) {
+        LessonParagraph(example, fa, Modifier.padding(12.dp))
+    }
+}
 private fun grammarCell(value: String, fa: Boolean): String {
     if (!fa) return value
     return when (value) {
