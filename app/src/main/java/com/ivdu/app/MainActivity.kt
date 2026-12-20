@@ -307,8 +307,9 @@ private fun GrammarStructureCard(title: String, fa: Boolean) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.62f))) {
         Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(if (fa) "قالب و ساختار گرامری" else "Grammar structure", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-            Text(frame.formula, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, lineHeight = 24.sp,
-                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.ContentOrLtr))
+            Text(frame.formula, fontWeight = FontWeight.Bold, fontFamily = if (fa) DeutivPersianFont else FontFamily.Monospace, lineHeight = 26.sp,
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Monospace,
+                    textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
             Text(if (fa) frame.fa else frame.en, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default), lineHeight = 25.sp)
         }
     }
