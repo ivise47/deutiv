@@ -591,9 +591,42 @@ private fun quizOptionFa(value:String):String = when(value) {
 }
 private fun qa(en:String,fa:String,opts:List<String>,a:Int,why:String,fwhy:String)=q(en,fa,opts,opts.map(::quizOptionFa),a,why,fwhy)
 
-private fun withCumulativeReview(source: List<Lesson>): List<Lesson> = source.mapIndexed { index, lesson ->
+private fun extraQuestionsForLesson(number: Int): List<Question> = when (number) {
+    1 -> listOf(
+        qa("Complete: Ich danke ___.", "کامل کن: Ich danke ___.", listOf("du", "dir", "dich", "dein"), 1, "Danken governs the dative: dir.", "فعل danken داتیو می‌گیرد: dir."),
+        qa("Choose the correct Perfekt: Sie ___ gestern lange ___.", "ساختار درست Perfekt را انتخاب کن: Sie ___ gestern lange ___.", listOf("hat / gearbeitet", "ist / gearbeitet", "hat / arbeiten", "ist / arbeiten"), 0, "Arbeiten forms Perfekt with haben + gearbeitet.", "فعل arbeiten با haben و Partizip II یعنی gearbeitet می‌آید."),
+        qa("Where does the prefix go? Ich ___ um sechs Uhr ___.", "پیشوند کجا می‌رود؟ Ich ___ um sechs Uhr ___.", listOf("aufstehe / —", "stehe / auf", "auf / stehe", "stehen / auf"), 1, "In a main clause the separable prefix goes to the end.", "در جملهٔ اصلی، پیشوند فعل جداشدنی به انتهای جمله می‌رود."),
+        qa("Choose the correct weil-clause.", "جملهٔ وابستهٔ درست با weil را انتخاب کن.", listOf("weil ich bin müde", "weil bin ich müde", "weil ich müde bin", "weil müde ich bin"), 2, "The conjugated verb goes to the end of a weil-clause.", "فعل صرف‌شده در جملهٔ وابسته با weil به انتهای جمله می‌رود."),
+        qa("Which verb takes dative?", "کدام فعل داتیو می‌گیرد؟", listOf("besuchen", "sehen", "helfen", "kaufen"), 2, "Helfen governs the dative.", "فعل helfen داتیو می‌گیرد.")
+    )
+    2 -> listOf(
+        qa("Choose the correct form: ___ Buch ist neu.", "شکل درست را انتخاب کن: ___ Buch ist neu.", listOf("Dieser", "Diese", "Dieses", "Diesen"), 2, "Buch is neuter nominative: dieses Buch.", "Buch خنثی و در نومیناتیو است: dieses Buch."),
+        qa("Choose the correct question for choosing one film.", "برای انتخاب یک فیلم، پرسش درست را انتخاب کن.", listOf("Was für Film?", "Welchen Film?", "Welche Film?", "Welcher Film sehen?"), 1, "Welchen agrees with masculine accusative Film.", "welchen با Film مذکر در آکوزاتیو هماهنگ می‌شود."),
+        qa("Complete: Mein Auto ist ___ als dein Auto.", "کامل کن: Mein Auto ist ___ als dein Auto.", listOf("schnell", "schneller", "am schnellsten", "schnelle"), 1, "A comparison with als uses the comparative form schneller.", "در مقایسه با als از شکل تفضیلی schneller استفاده می‌شود."),
+        qa("Choose the correct sentence.", "جملهٔ درست را انتخاب کن.", listOf("Ich sehe müde aus.", "Ich aussehe müde.", "Ich sehe aus müde.", "Ich aussehen müde."), 0, "Aussehen is separable: the prefix appears at the end.", "فعل aussehen جداشدنی است و پیشوند آن در انتهای جمله می‌آید."),
+        qa("Which word names a nationality adjective?", "کدام واژه صفت ملیت است؟", listOf("Deutschland", "deutsch", "der Deutsche", "Deutsche"), 1, "Deutsch is the lowercase adjective for German.", "deutsch صفت ملیت است و با حرف کوچک نوشته می‌شود.")
+    )
+    5 -> listOf(
+        qa("Replace das Messer: Ich brauche ___.", "اسم das Messer را جایگزین کن: Ich brauche ___.", listOf("einer", "eine", "eins", "welcher"), 2, "A neuter noun is replaced by eins.", "اسم خنثی با eins جایگزین می‌شود."),
+        qa("Replace die Tassen: Ich nehme ___.", "اسم die Tassen را جایگزین کن: Ich nehme ___.", listOf("welche", "einer", "eins", "einen"), 0, "Plural nouns are replaced by welche.", "اسم جمع با welche جایگزین می‌شود."),
+        qa("Choose the polite request.", "درخواست مؤدبانه را انتخاب کن.", listOf("Du kannst mir helfen.", "Könnten Sie mir helfen?", "Du musst helfen.", "Sie helfen mir."), 1, "Könnten Sie …? is a polite Konjunktiv II request.", "Könnten Sie …? درخواست مؤدبانه با Konjunktiv II است."),
+        qa("Complete: Ich ___ gern einen Tee.", "کامل کن: Ich ___ gern einen Tee.", listOf("habe", "hatte", "hätte", "hast"), 2, "Ich hätte gern … expresses a polite wish.", "Ich hätte gern … برای بیان خواستهٔ مؤدبانه است."),
+        qa("Choose the correct form: Wenn ich Zeit ___, käme ich mit.", "شکل درست را انتخاب کن: Wenn ich Zeit ___, käme ich mit.", listOf("habe", "hatte", "hätte", "haben"), 2, "Hätte is the Konjunktiv II form used for a hypothetical condition.", "hätte شکل Konjunktiv II برای بیان شرط فرضی است.")
+    )
+    8 -> listOf(
+        qa("Complete: Der Kurs dauert ___ Montag ___ Freitag.", "کامل کن: Der Kurs dauert ___ Montag ___ Freitag.", listOf("von / bis", "aus / zu", "seit / für", "in / nach"), 0, "Von … bis expresses the start and end of a time range.", "von … bis آغاز و پایان یک بازهٔ زمانی را نشان می‌دهد."),
+        qa("Choose the superlative of gut.", "حالت عالی صفت gut را انتخاب کن.", listOf("guter", "gutest", "am besten", "mehr gut"), 2, "Gut has the irregular superlative am besten.", "حالت عالی بی‌قاعدهٔ gut برابر am besten است."),
+        qa("Complete: Wenn ich reich ___, würde ich reisen.", "کامل کن: Wenn ich reich ___, würde ich reisen.", listOf("bin", "war", "wäre", "sein"), 2, "Wäre is Konjunktiv II of sein.", "wäre شکل Konjunktiv II فعل sein است."),
+        qa("Choose the correct adjective ending: ein ___ Mann.", "پسوند درست صفت را انتخاب کن: ein ___ Mann.", listOf("netter", "netten", "nettem", "nettes"), 0, "Masculine nominative after ein takes -er on the adjective.", "در نومیناتیو مذکر پس از ein، صفت پسوند -er می‌گیرد."),
+        qa("Which phrase means 'during the holiday'?", "کدام عبارت یعنی «در طول تعطیلات»؟", listOf("während den Urlaub", "während des Urlaubs", "während der Urlaub", "während dem Urlaub"), 1, "Während takes genitive in this expression: des Urlaubs.", "در این کاربرد، während گنیتیو می‌گیرد: des Urlaubs.")
+    )
+    else -> emptyList()
+}
+
+private fun withCumulativeReview(source: List<Lesson>): List<Lesson> = source.mapIndexed { index, original ->
+    val lesson = original.copy(questions = original.questions + extraQuestionsForLesson(original.number))
     if (index == 0) lesson else {
-        val prior = source.take(index).flatMap { it.questions }
+        val prior = source.take(index).flatMap { it.questions + extraQuestionsForLesson(it.number) }
         val picks = (0 until 8).map { slot -> prior[(slot * prior.size / 8).coerceAtMost(prior.lastIndex)].copy(isReview = true) }
         lesson.copy(questions = lesson.questions + picks)
     }
