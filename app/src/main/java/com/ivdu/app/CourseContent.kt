@@ -11,125 +11,149 @@ private fun sectionTables(te: String, tf: String): List<GrammarTable> {
     val k = te.lowercase()
     fun t(en: String, fa: String, h: List<String>, vararg rows: List<String>) = GrammarTable(en, fa, h, rows.toList())
     return when {
-        "dative pronouns" in k || "dative verbs" in k -> listOf(
+        "dative pronouns" in k -> listOf(
             t("Dative personal pronouns","ضمیرهای شخصی در داتیو",listOf("Nominative","Dative","Example"),listOf("ich","mir","Hilf mir."),listOf("du","dir","Ich danke dir."),listOf("er / es","ihm","Das gehört ihm."),listOf("sie","ihr","Das gefällt ihr."),listOf("wir","uns","Er hilft uns."),listOf("ihr","euch","Das passt euch."),listOf("sie / Sie","ihnen / Ihnen","Ich danke Ihnen.")),
-            t("Common dative verbs","فعل‌های رایج داتیوساز",listOf("Verb","Meaning","Example"),listOf("helfen","کمک کردن","Ich helfe dem Kind."),listOf("danken","تشکر کردن","Wir danken der Frau."),listOf("gefallen","مورد پسند بودن","Der Film gefällt mir."),listOf("gehören","متعلق بودن","Das Buch gehört ihm."),listOf("passen","اندازه / مناسب بودن","Die Jacke passt dir."))
+            t("Dative verbs","فعل‌های داتیوساز",listOf("Verb","Meaning","Example"),listOf("helfen","کمک کردن","Ich helfe dem Kind."),listOf("danken","تشکر کردن","Wir danken der Frau."),listOf("gefallen","مورد پسند بودن","Der Film gefällt mir."),listOf("gehören","متعلق بودن","Das Buch gehört ihm."),listOf("passen","مناسب بودن","Die Jacke passt dir."))
         )
         "perfekt" in k -> listOf(
-            t("Choosing the auxiliary","انتخاب فعل کمکی",listOf("Auxiliary","Typical use","Example"),listOf("haben","most verbs; transitive verbs","Ich habe gelernt."),listOf("sein","change of place/state; sein, bleiben, werden","Wir sind gefahren.")),
+            t("Choosing haben or sein","انتخاب فعل کمکی",listOf("Auxiliary","Typical use","Example"),listOf("haben","most verbs; transitive verbs","Ich habe gelernt."),listOf("sein","change of place/state; sein, bleiben, werden","Wir sind gefahren.")),
             t("Partizip II formation","ساخت Partizip II",listOf("Verb type","Pattern","Example"),listOf("Regular","ge- + stem + -t","machen → gemacht"),listOf("-ieren verbs","no ge- + -t","studieren → studiert"),listOf("Inseparable prefix","no ge-","besuchen → besucht"),listOf("Strong verbs","often stem change + -en","schreiben → geschrieben"),listOf("Separable verbs","prefix + ge + stem","einkaufen → eingekauft"))
         )
         "separable verbs" in k -> listOf(
-            t("Separable verb pattern","الگوی فعل جداشدنی",listOf("Infinitive","Main clause","Perfect"),listOf("aufstehen","Ich stehe früh auf.","Ich bin früh aufgestanden."),listOf("einkaufen","Wir kaufen heute ein.","Wir haben eingekauft."),listOf("anrufen","Er ruft mich an.","Er hat mich angerufen.")),
-            t("seit + dative","کاربرد seit با داتیو",listOf("Time phrase","Case","Example"),listOf("seit einem Jahr","Dative","Ich lerne seit einem Jahr Deutsch."),listOf("seit einer Woche","Dative","Sie wohnt seit einer Woche hier."),listOf("seit Montag","Dative","Wir warten seit Montag."))
+            t("Separable verb pattern","الگوی فعل جداشدنی",listOf("Infinitive","Main clause","With modal"),listOf("aufstehen","Ich stehe früh auf.","Ich muss früh aufstehen."),listOf("einkaufen","Wir kaufen heute ein.","Wir wollen heute einkaufen."),listOf("anrufen","Er ruft mich an.","Er möchte mich anrufen.")),
+            t("seit + dative","کاربرد seit با داتیو",listOf("Time phrase","Case","Example"),listOf("seit einem Jahr","Dative","Ich lerne seit einem Jahr Deutsch."),listOf("seit einer Woche","Dative","Sie wohnt seit einer Woche hier."),listOf("seit drei Tagen","Dative plural","Wir warten seit drei Tagen."))
         )
-        "weil" in k -> listOf(
-            t("weil subordinate clause","جملهٔ وابسته با weil",listOf("Part","Position","Example"),listOf("weil","starts subordinate clause","..., weil"),listOf("Subject","after weil","..., weil ich"),listOf("Conjugated verb","at the end","..., weil ich müde bin.")),
-            t("Main vs subordinate clause","مقایسهٔ جملهٔ اصلی و وابسته",listOf("Clause","Verb position","Example"),listOf("Main clause","position 2","Ich bleibe heute hier."),listOf("weil-clause","final","..., weil ich krank bin."),listOf("Subordinate first","comma + verb 2","Weil ich Zeit habe, komme ich."))
+        "weil-clauses" in k -> listOf(
+            t("weil subordinate-clause frame","قالب جملهٔ وابسته با weil",listOf("Part","Position","Example"),listOf("weil","starts subordinate clause","..., weil"),listOf("Subject","after weil","..., weil ich"),listOf("Finite verb","at the end","..., weil ich müde bin.")),
+            t("Main clause vs weil-clause","مقایسهٔ جملهٔ اصلی و وابسته",listOf("Clause","Verb position","Example"),listOf("Main clause","position 2","Ich bleibe heute hier."),listOf("weil-clause","final","..., weil ich krank bin."),listOf("Subordinate first","comma + inversion","Weil ich Zeit habe, komme ich."))
         )
-        "demonstrative" in k || "dieser" in k -> listOf(
-            t("dieser declension","صرف dieser",listOf("Gender","Nominative","Accusative","Dative"),listOf("Masculine","dieser","diesen","diesem"),listOf("Neuter","dieses","dieses","diesem"),listOf("Feminine","diese","diese","dieser"),listOf("Plural","diese","diese","diesen")),
+        "demonstrative" in k -> listOf(
+            t("dieser declension","صرف dieser",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","dieser","dieses","diese","diese"),listOf("Accusative","diesen","dieses","diese","diese"),listOf("Dative","diesem","diesem","dieser","diesen")),
             t("Demonstrative use","کاربرد ضمیر اشاره",listOf("German","Meaning","Example"),listOf("dieser","this (masculine)","Dieser Mann ist nett."),listOf("diese","this (feminine) / these","Diese Tasche ist neu."),listOf("dieses","this (neuter)","Dieses Buch ist gut."))
         )
         "welcher" in k -> listOf(
-            t("welcher forms","صرف welcher",listOf("Gender","Nominative","Accusative","Dative"),listOf("Masculine","welcher","welchen","welchem"),listOf("Neuter","welches","welches","welchem"),listOf("Feminine","welche","welche","welcher"),listOf("Plural","welche","welche","welchen")),
-            t("Question and answer","پرسش و پاسخ",listOf("Question","Answer pattern","Example"),listOf("Welcher?","Masculine noun","Welcher Mantel? — Dieser."),listOf("Welche?","Feminine / plural noun","Welche Tasche? — Diese."),listOf("Welches?","Neuter noun","Welches Buch? — Dieses."))
+            t("welcher forms","صرف welcher",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","welcher","welches","welche","welche"),listOf("Accusative","welchen","welches","welche","welche"),listOf("Dative","welchem","welchem","welcher","welchen")),
+            t("welcher or was für ein?","تفاوت welcher و was für ein",listOf("Question","Meaning","Example"),listOf("welcher","which one? (choice)","Welchen Film sehen wir?"),listOf("was für ein","what kind of?","Was für einen Film magst du?"))
         )
-        "comparative" in k || "superlative" in k || "opposites" in k -> listOf(
-            t("Comparison patterns","الگوهای مقایسه",listOf("Meaning","Structure","Example"),listOf("Comparative","-er + als","größer als"),listOf("Equality","so + adjective + wie","so groß wie"),listOf("Superlative","am + -sten","am größten")),
-            t("Common irregular comparisons","صفت‌های مقایسه‌ای بی‌قاعده",listOf("Positive","Comparative","Superlative"),listOf("gut","besser","am besten"),listOf("viel","mehr","am meisten"),listOf("gern","lieber","am liebsten"),listOf("hoch","höher","am höchsten"))
+        "comparative" in k || "superlative" in k -> listOf(
+            t("Comparison patterns","الگوهای مقایسه",listOf("Meaning","Structure","Example"),listOf("Comparative","-er + als","größer als"),listOf("Equality","so + adjective + wie","so groß wie"),listOf("Superlative","am + -(e)sten","am größten")),
+            t("Irregular comparisons","صفت‌های مقایسه‌ای بی‌قاعده",listOf("Positive","Comparative","Superlative"),listOf("gut","besser","am besten"),listOf("viel","mehr","am meisten"),listOf("gern","lieber","am liebsten"),listOf("hoch","höher","am höchsten"))
         )
-        "präteritum" in k || "modal verbs" in k -> listOf(
-            t("Präteritum endings","پسوندهای Präteritum باقاعده",listOf("Person","Ending","machen"),listOf("ich","-te","machte"),listOf("du","-test","machtest"),listOf("er/sie/es","-te","machte"),listOf("wir","-ten","machten"),listOf("ihr","-tet","machtet"),listOf("sie/Sie","-ten","machten")),
-            t("Modal verbs in Präteritum","فعل‌های مُدال در گذشته",listOf("Infinitive","ich","er/sie/es","wir"),listOf("müssen","musste","musste","mussten"),listOf("können","konnte","konnte","konnten"),listOf("dürfen","durfte","durfte","durften"),listOf("wollen","wollte","wollte","wollten"),listOf("sollen","sollte","sollte","sollten"))
+        "regular verbs in the präteritum" in k -> listOf(
+            t("Weak-verb Präteritum endings","پسوندهای گذشتهٔ فعل باقاعده",listOf("Person","Ending","sagen"),listOf("ich","-te","sagte"),listOf("du","-test","sagtest"),listOf("er/sie/es","-te","sagte"),listOf("wir","-ten","sagten"),listOf("ihr","-tet","sagtet"),listOf("sie/Sie","-ten","sagten")),
+            t("Stems ending in -t or -d","فعل‌های با بنِ پایان‌یافته به t یا d",listOf("Infinitive","ich","du","er/sie/es"),listOf("arbeiten","arbeitete","arbeitetest","arbeitete"),listOf("reden","redete","redetest","redete"),listOf("warten","wartete","wartetest","wartete"))
         )
-        "should" in k || "sollte" in k -> listOf(
-            t("sollen in advice","sollen برای توصیه",listOf("Form","Meaning","Example"),listOf("du solltest","you should","Du solltest mehr schlafen."),listOf("ihr solltet","you should (plural)","Ihr solltet lernen."),listOf("Sie sollten","you should (formal)","Sie sollten zum Arzt gehen.")),
-            t("Modal verb frame","قالب فعل مُدال",listOf("Position","Element","Example"),listOf("1","subject / time","Du"),listOf("2","conjugated modal","solltest"),listOf("middle","other information","mehr Wasser"),listOf("end","infinitive","trinken."))
+        "irregular verbs in the präteritum" in k -> listOf(
+            t("Common irregular Präteritum forms","فعل‌های بی‌قاعده در گذشته",listOf("Infinitive","ich","du","er/sie/es","wir"),listOf("sein","war","warst","war","waren"),listOf("haben","hatte","hattest","hatte","hatten"),listOf("kommen","kam","kamst","kam","kamen"),listOf("denken","dachte","dachtest","dachte","dachten"),listOf("kennen","kannte","kanntest","kannte","kannten")),
+            t("Irregular verb examples","نمونهٔ فعل‌های بی‌قاعده",listOf("Infinitive","Präteritum","Example"),listOf("sprechen","sprach","Er sprach mit mir."),listOf("geben","gab","Sie gab mir das Buch."),listOf("gehen","ging","Wir gingen nach Hause."),listOf("sehen","sah","Ich sah einen Film."))
         )
-        "two-way prepositions" in k || "position and placement" in k || "an, in, auf" in k -> listOf(
+        "giving advice" in k || "sollte" in k -> listOf(
+            t("sollen in Präteritum","صرف sollen در گذشته",listOf("Person","Form","Meaning"),listOf("ich","sollte","I should / was supposed to"),listOf("du","solltest","you should"),listOf("er/sie/es","sollte","he/she should"),listOf("wir","sollten","we should"),listOf("ihr","solltet","you (plural) should"),listOf("sie/Sie","sollten","they / you formal should")),
+            t("Advice sentence frame","ساختار جملهٔ توصیه",listOf("Position","Element","Example"),listOf("1","subject","Du"),listOf("2","solltest","solltest"),listOf("middle","advice","mehr schlafen"),listOf("end","optional infinitive","—"))
+        )
+        "opposites of adjectives" in k -> listOf(
+            t("Adjective opposites","متضاد صفت‌ها",listOf("Adjective","Opposite","Meaning"),listOf("freundlich","unfreundlich","دوستانه / غیردوستانه"),listOf("sympathisch","unsympathisch","دلنشین / ناخوشایند"),listOf("glücklich","unglücklich","خوشحال / ناراحت"),listOf("geduldig","ungeduldig","صبور / بی‌حوصله"),listOf("gesund","krank","سالم / بیمار")),
+            t("Adjective position","جایگاه صفت",listOf("Use","Pattern","Example"),listOf("After sein","sein + adjective","Er ist freundlich."),listOf("After aussehen","aussehen + adjective","Sie sieht müde aus."),listOf("Before noun","adjective ending required","ein freundlicher Mann"))
+        )
+        "two-way prepositions" in k -> listOf(
             t("Wo or Wohin?","تفاوت مکان و مقصد",listOf("Question","Case","Example"),listOf("Wo? (where?)","Dative","Das Buch liegt auf dem Tisch."),listOf("Wohin? (where to?)","Accusative","Ich lege das Buch auf den Tisch.")),
             t("Two-way prepositions","حروف اضافهٔ دوحالته",listOf("Preposition","Dative: location","Accusative: destination"),listOf("an","an der Wand","an die Wand"),listOf("auf","auf dem Tisch","auf den Tisch"),listOf("in","im Zimmer","ins Zimmer"),listOf("unter","unter dem Bett","unter das Bett"),listOf("neben","neben dem Sofa","neben das Sofa"),listOf("vor","vor dem Haus","vor das Haus"))
         )
-        "possessive determiner euer" in k || "possessive forms" in k -> listOf(
-            t("euer endings","پسوندهای euer",listOf("Case / gender","Form","Example"),listOf("Nominative masculine","euer","euer Vater"),listOf("Nominative feminine","eure","eure Mutter"),listOf("Accusative masculine","euren","euren Vater"),listOf("Dative masculine / neuter","eurem","mit eurem Vater"),listOf("Dative feminine","eurer","mit eurer Mutter")),
+        "position and placement" in k -> listOf(
+            t("Position vs placement verbs","فعل‌های وضعیت و قراردادن",listOf("Position","Placement","Meaning"),listOf("liegen","legen","افقی قرار داشتن / گذاشتن"),listOf("stehen","stellen","عمودی قرار داشتن / گذاشتن"),listOf("sitzen","setzen","نشسته بودن / نشاندن"),listOf("hängen","hängen","آویزان بودن / آویزان کردن")),
+            t("Verb with case pattern","الگوی فعل و حالت",listOf("Verb","Question","Example"),listOf("liegen","Wo? + Dative","Das Buch liegt auf dem Tisch."),listOf("legen","Wohin? + Accusative","Ich lege das Buch auf den Tisch."),listOf("stehen / stellen","Wo? / Wohin?","Die Lampe steht / Ich stelle die Lampe ..."))
+        )
+        "possessive determiner euer" in k -> listOf(
+            t("euer endings","پسوندهای euer",listOf("Case / gender","Form","Example"),listOf("Nominative masculine","euer","euer Vater"),listOf("Nominative feminine","eure","eure Mutter"),listOf("Accusative masculine","euren","euren Vater"),listOf("Dative masculine / neuter","eurem","mit eurem Vater"),listOf("Dative feminine","eurer","mit eurer Mutter"),listOf("Dative plural","euren + noun -n","mit euren Freunden")),
             t("Possessive determiner pattern","الگوی ضمیر ملکی",listOf("Owner","Stem","Example"),listOf("du","dein-","dein Buch"),listOf("ihr (plural)","euer-","euer Haus"),listOf("Sie (formal)","Ihr-","Ihr Name"))
         )
         "indefinite pronouns" in k -> listOf(
             t("einer / eine / eins","صرف ضمیر جایگزین",listOf("Gender","Nominative","Accusative"),listOf("Masculine","einer","einen"),listOf("Feminine","eine","eine"),listOf("Neuter","eins","eins"),listOf("Plural","welche","welche")),
-            t("Replacing a repeated noun","جایگزینی اسم تکراری",listOf("Original","Replacement","Meaning"),listOf("ein Löffel","einer","one (masculine)"),listOf("eine Tüte","eine","one (feminine)"),listOf("ein Messer","eins","one (neuter)"),listOf("Gläser","welche","some / ones"))
+            t("Replacing a repeated noun","جایگزینی اسم تکراری",listOf("Original","Replacement","Example"),listOf("der Löffel","einer","Hier ist einer."),listOf("die Tüte","eine","Ich nehme eine."),listOf("das Messer","eins","Ich brauche eins."),listOf("die Gläser","welche","Ich habe welche."))
         )
-        "konjunktiv ii" in k || "wäre" in k -> listOf(
-            t("Konjunktiv II forms","صرف Konjunktiv II",listOf("Infinitive","ich","du","wir"),listOf("haben","hätte","hättest","hätten"),listOf("können","könnte","könntest","könnten"),listOf("sein","wäre","wär(e)st","wären")),
-            t("Polite request and wish","درخواست مؤدبانه و آرزو",listOf("Function","Pattern","Example"),listOf("Wish","Ich hätte gern ...","Ich hätte gern einen Tee."),listOf("Ability / possibility","könnte + infinitive","Könnten Sie mir helfen?"),listOf("Hypothetical state","wäre + complement","Ich wäre gern zu Hause."))
+        "konjunktiv ii" in k -> listOf(
+            t("Konjunktiv II forms","صرف Konjunktiv II",listOf("Infinitive","ich","du","er/sie/es","wir"),listOf("haben","hätte","hättest","hätte","hätten"),listOf("können","könnte","könntest","könnte","könnten"),listOf("sein","wäre","wär(e)st","wäre","wären")),
+            t("Polite request and wish","درخواست مؤدبانه و آرزو",listOf("Function","Pattern","Example"),listOf("Wish","Ich hätte gern ...","Ich hätte gern einen Tee."),listOf("Polite request","Könnten Sie ...?","Könnten Sie mir helfen?"),listOf("Hypothetical state","Wenn ich ... wäre","Wenn ich reich wäre, ..."))
         )
         "reflexive" in k -> listOf(
             t("Reflexive pronouns","ضمیرهای انعکاسی",listOf("Person","Accusative","Dative"),listOf("ich","mich","mir"),listOf("du","dich","dir"),listOf("er/sie/es","sich","sich"),listOf("wir","uns","uns"),listOf("ihr","euch","euch"),listOf("sie/Sie","sich","sich")),
             t("Reflexive verb patterns","الگوی فعل انعکاسی",listOf("Verb","Preposition / case","Example"),listOf("sich freuen","auf + Akk. (future)","Ich freue mich auf den Urlaub."),listOf("sich erinnern","an + Akk.","Ich erinnere mich an dich."),listOf("sich interessieren","für + Akk.","Sie interessiert sich für Musik."),listOf("sich beschweren","über + Akk.","Er beschwert sich über den Lärm."))
         )
-        "time expressions" in k || "bis and von" in k || "für + accusative" in k -> listOf(
-            t("Time expressions","عبارت‌های زمانی",listOf("Expression","Meaning","Example"),listOf("seit + Dativ","since / for (continuing)","seit einem Jahr"),listOf("in + Dativ","in (future time)","in einer Woche"),listOf("während + Genitiv","during","während des Urlaubs"),listOf("von ... bis","from ... until","von Montag bis Freitag"),listOf("bis","until","bis morgen"),listOf("für + Akkusativ","for (duration planned)","für zwei Wochen")),
-            t("Time phrase contrast","مقایسهٔ عبارت‌های زمانی",listOf("Question","Typical expression","Example"),listOf("Since when?","seit","Seit wann lernst du?"),listOf("When in future?","in + Dative","In zwei Tagen."),listOf("How long planned?","für + Accusative","Für drei Tage."),listOf("From when to when?","von ... bis","Von Mai bis Juli."))
+        "time expressions" in k || "time:" in k -> listOf(
+            t("Time expressions","عبارت‌های زمانی",listOf("Expression","Meaning","Example"),listOf("seit + Dativ","since / continuing","seit einem Jahr"),listOf("in + Dativ","in (future time)","in einer Woche"),listOf("während + Genitiv","during","während des Urlaubs"),listOf("von ... bis","from ... until","von Montag bis Freitag"),listOf("bis","until","bis morgen"),listOf("für + Akkusativ","for (duration)","für zwei Wochen")),
+            t("Time phrase contrast","مقایسهٔ عبارت‌های زمانی",listOf("Question","Expression","Example"),listOf("Since when?","seit","Seit wann lernst du?"),listOf("During what?","während + Genitive","während des Films"),listOf("Until when?","bis","bis morgen"))
         )
-        "verb with prepositions" in k || "fixed verb-preposition" in k || "wo(r)-" in k || "preposition combinations" in k -> listOf(
-            t("Verb + fixed preposition","فعل همراه حرف اضافهٔ ثابت",listOf("Verb","Preposition + case","Example"),listOf("warten","auf + Akk.","Ich warte auf den Bus."),listOf("denken","an + Akk.","Ich denke an dich."),listOf("sich interessieren","für + Akk.","Ich interessiere mich für Kunst."),listOf("träumen","von + Dat.","Ich träume von einer Reise."),listOf("sich ärgern","über + Akk.","Wir ärgern uns über den Lärm.")),
-            t("wo(r)- and da(r)-","پرسش و پاسخ با wo(r)- و da(r)-",listOf("Question","Answer","Meaning"),listOf("Worauf?","darauf","on / for what"),listOf("Woran?","daran","on / about what"),listOf("Wofür?","dafür","for what"),listOf("Wovon?","davon","of / about what"),listOf("Worüber?","darüber","about what"))
+        "verb-preposition" in k || "fixed verb-preposition" in k -> listOf(
+            t("Verb + fixed preposition","فعل همراه حرف اضافهٔ ثابت",listOf("Verb","Preposition + case","Example"),listOf("warten","auf + Akk.","Ich warte auf den Bus."),listOf("denken","an + Akk.","Ich denke an dich."),listOf("sich interessieren","für + Akk.","Ich interessiere mich für Kunst."),listOf("träumen","von + Dat.","Ich träume von einer Reise."),listOf("sich ärgern","über + Akk.","Wir ärgern uns über den Lärm."),listOf("sich erinnern","an + Akk.","Ich erinnere mich an dich.")),
+            t("Verb and preposition must be learned together","فعل و حرف اضافه را با هم حفظ کن",listOf("Verb","Question","Answer"),listOf("warten auf","Worauf?","Auf den Bus."),listOf("träumen von","Wovon?","Von einer Reise."),listOf("denken an","Woran?","An die Ferien."))
+        )
+        "wo(r)-" in k -> listOf(
+            t("wo(r)- and da(r)-","پرسش و پاسخ با wo(r)- و da(r)-",listOf("Question","Answer","Meaning"),listOf("Worauf?","darauf","on / for what"),listOf("Woran?","daran","on / about what"),listOf("Wofür?","dafür","for what"),listOf("Wovon?","davon","of / about what"),listOf("Worüber?","darüber","about what")),
+            t("People vs things","تفاوت پرسش دربارهٔ شخص و چیز",listOf("Thing","Person","Example"),listOf("Worauf?","Auf wen?","Worauf wartest du?"),listOf("Woran?","An wen?","An wen denkst du?"),listOf("Wovon?","Von wem?","Von wem träumst du?"))
         )
         "word formation" in k -> listOf(
-            t("Verb to noun","تبدیل فعل به اسم",listOf("Verb","Noun","Meaning"),listOf("enden","das Ende","end"),listOf("wohnen","die Wohnung","apartment"),listOf("gewinnen","der Gewinn","profit / win"),listOf("fahren","der Fahrer","driver"),listOf("helfen","der Helfer","helper")),
-            t("Noun capitalization and gender","حرف بزرگ و جنس اسم",listOf("Pattern","Typical gender","Example"),listOf("-ung","feminine","die Wohnung"),listOf("-er (person)","often masculine","der Fahrer"),listOf("nominalized infinitive","neuter","das Essen"))
+            t("Verb to noun","تبدیل فعل به اسم",listOf("Verb","Noun","Meaning"),listOf("enden","das Ende","پایان"),listOf("wohnen","die Wohnung","خانه / آپارتمان"),listOf("gewinnen","der Gewinn","برد / سود"),listOf("fahren","der Fahrer","راننده"),listOf("helfen","der Helfer","کمک‌کننده")),
+            t("Noun formation patterns","الگوهای اسم‌سازی",listOf("Pattern","Typical gender","Example"),listOf("-ung","feminine","die Wohnung"),listOf("-er (person)","often masculine","der Fahrer"),listOf("nominalized infinitive","neuter","das Essen"))
         )
-        "ohne" in k || "mit +" in k -> listOf(
-            t("mit and ohne","تفاوت mit و ohne",listOf("Preposition","Case","Example"),listOf("mit","Dative","mit meinem Laptop"),listOf("ohne","Accusative","ohne meinen Laptop")),
+        "ohne +" in k -> listOf(
+            t("mit and ohne","تفاوت mit و ohne",listOf("Preposition","Case","Example"),listOf("mit","Dative","mit meiner Mutter"),listOf("ohne","Accusative","ohne meine Mutter")),
             t("Personal pronouns after prepositions","ضمیر پس از حرف اضافه",listOf("Base","mit (Dative)","ohne (Accusative)"),listOf("ich","mit mir","ohne mich"),listOf("du","mit dir","ohne dich"),listOf("er","mit ihm","ohne ihn"),listOf("sie","mit ihr","ohne sie"),listOf("wir","mit uns","ohne uns"))
         )
-        "deshalb" in k || "wenn and dass" in k -> listOf(
-            t("Connector word order","ترتیب جمله با پیونددهنده‌ها",listOf("Connector","Meaning","Verb position"),listOf("deshalb","therefore","position 2; inversion follows"),listOf("wenn","if / when","verb at end"),listOf("dass","that","verb at end")),
-            t("wenn clause frame","قالب جمله با wenn",listOf("Part","Example"),listOf("Subordinate clause","Wenn ich Zeit habe,"),listOf("Main clause","komme ich dich besuchen."),listOf("Alternative order","Ich komme dich besuchen, wenn ich Zeit habe."))
+        "modal verbs in the präteritum" in k -> listOf(
+            t("Modal verbs in Präteritum","فعل‌های مُدال در گذشته",listOf("Infinitive","ich","du","er/sie/es","wir"),listOf("müssen","musste","musstest","musste","mussten"),listOf("können","konnte","konntest","konnte","konnten"),listOf("dürfen","durfte","durftest","durfte","durften"),listOf("wollen","wollte","wolltest","wollte","wollten"),listOf("sollen","sollte","solltest","sollte","sollten")),
+            t("Meaning of modal verbs","معنی فعل‌های مُدال",listOf("Verb","Core meaning","Example"),listOf("müssen","necessity","Ich musste lernen."),listOf("können","ability","Sie konnte schwimmen."),listOf("dürfen","permission","Wir durften gehen."),listOf("wollen","intention","Er wollte Arzt werden."),listOf("sollen","duty / advice","Du solltest schlafen."))
         )
-        "dann" in k -> listOf(
-            t("dann and inversion","dann و جابه‌جایی فاعل",listOf("Position 1","Position 2","Rest"),listOf("Dann","gehe","ich nach Hause."),listOf("Heute","sehe","ich einen Film."),listOf("Am Abend","treffe","ich Freunde.")),
-            t("Sequence connectors","پیونددهنده‌های ترتیب",listOf("Expression","Meaning","Use"),listOf("zuerst","first","first event"),listOf("dann","then","next event"),listOf("danach","after that","following event"),listOf("zum Schluss","finally","last event"))
+        "deshalb" in k -> listOf(
+            t("Connector word order","ترتیب جمله با پیونددهنده‌ها",listOf("Connector","Meaning","Verb position"),listOf("deshalb","therefore","position 2; subject follows"),listOf("wenn","if / when","verb at end"),listOf("dass","that","verb at end")),
+            t("Main and subordinate clause patterns","الگوی جملهٔ اصلی و وابسته",listOf("Connector","Example","Verb placement"),listOf("deshalb","Ich bin müde, deshalb gehe ich.","position 2"),listOf("wenn","Wenn ich Zeit habe, komme ich.","at the end"),listOf("dass","Ich glaube, dass er kommt.","at the end"))
         )
-        "adjective endings" in k || "adjective" in k -> listOf(
-            t("Adjective endings after ein","پسوند صفت پس از ein",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","-er","-es","-e","—"),listOf("Accusative","-en","-es","-e","—"),listOf("Dative","-en","-en","-en","-en")),
-            t("Definite article adjective endings","پسوند صفت پس از آرتیکل معرفه",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","-e","-e","-e","-en"),listOf("Accusative","-en","-e","-e","-en"),listOf("Dative","-en","-en","-en","-en"))
+        "aus, von and bis zu" in k -> listOf(
+            t("Origin and endpoint","مبدأ و نقطهٔ پایان",listOf("Preposition","Meaning","Example"),listOf("aus + Dative","from inside / origin","aus dem Haus"),listOf("von + Dative","from a point/person","vom Bahnhof"),listOf("bis zu + Dative","up to / as far as","bis zum Park")),
+            t("Contractions with zu","ترکیب‌های zu",listOf("Full form","Contraction","Example"),listOf("zu dem","zum","zum Bahnhof"),listOf("zu der","zur","zur Schule"),listOf("von dem","vom","vom Arzt"))
+        )
+        "für + accusative" in k -> listOf(
+            t("für + accusative","für همراه آکوزاتیو",listOf("Gender","Phrase","Example"),listOf("Masculine","für einen Tag","Ich bleibe für einen Tag."),listOf("Neuter","für ein Wochenende","Wir bleiben für ein Wochenende."),listOf("Feminine","für eine Nacht","Sie bleibt für eine Nacht."),listOf("Plural","für zwei Wochen","Wir fahren für zwei Wochen.")),
+            t("für vs seit","تفاوت für و seit",listOf("Preposition","Time meaning","Example"),listOf("für","planned / bounded duration","für zwei Tage"),listOf("seit","started in past and continues","seit zwei Tagen"))
+        )
+        "adjective endings" in k -> listOf(
+            t("Adjective endings after definite articles","پسوند صفت پس از آرتیکل معرفه",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","-e","-e","-e","-en"),listOf("Accusative","-en","-e","-e","-en"),listOf("Dative","-en","-en","-en","-en")),
+            t("Adjective endings after ein","پسوند صفت پس از ein",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","-er","-es","-e","—"),listOf("Accusative","-en","-es","-e","—"),listOf("Dative","-en","-en","-en","-en"))
         )
         "dative and accusative objects" in k -> listOf(
             t("Two-object verbs","فعل‌های دو مفعولی",listOf("Dative (person)","Accusative (thing)","Example"),listOf("meiner Freundin","einen Laptop","Ich schenke meiner Freundin einen Laptop."),listOf("meinem Vater","das Handy","Ich gebe meinem Vater das Handy."),listOf("dem Kind","ein Buch","Ich lese dem Kind ein Buch.")),
             t("Pronoun order","ترتیب ضمیرها",listOf("Combination","Typical order","Example"),listOf("Two nouns","Dative before accusative","Ich gebe dem Mann das Buch."),listOf("Two pronouns","Accusative before dative","Ich gebe es ihm."),listOf("Pronoun + noun","Pronoun usually first","Ich gebe ihm das Buch."))
         )
         "aus + dative" in k || "über + accusative" in k || "genitive" in k -> listOf(
-            t("Prepositions and cases","حرف اضافه و حالت",listOf("Preposition","Case","Meaning"),listOf("aus","Dative","made of / from inside"),listOf("von","Dative","from / of"),listOf("über","Accusative (topic)","about"),listOf("während","Genitive","during")),
+            t("Prepositions and cases","حرف اضافه و حالت",listOf("Preposition","Case","Meaning"),listOf("aus","Dative","from / made of"),listOf("von","Dative","from"),listOf("über","Accusative (topic)","about"),listOf("während","Genitive","during")),
             t("Genitive articles","آرتیکل‌های گنیتیو",listOf("Gender","Definite","Indefinite"),listOf("Masculine","des Mannes","eines Mannes"),listOf("Neuter","des Kindes","eines Kindes"),listOf("Feminine","der Frau","einer Frau"),listOf("Plural","der Kinder","—"))
         )
         "lassen" in k -> listOf(
             t("lassen conjugation","صرف lassen",listOf("Person","Present"),listOf("ich","lasse"),listOf("du","lässt"),listOf("er/sie/es","lässt"),listOf("wir","lassen"),listOf("ihr","lasst"),listOf("sie/Sie","lassen")),
             t("lassen + infinitive","ساختار lassen همراه مصدر",listOf("Element","Example"),listOf("Subject","Ich"),listOf("conjugated lassen","lasse"),listOf("object","meine Uhr"),listOf("infinitive at end","reparieren."),listOf("Full sentence","Ich lasse meine Uhr reparieren."))
         )
-        "indirect questions" in k || "ob" in k -> listOf(
-            t("Indirect question word order","ترتیب پرسش غیرمستقیم",listOf("Type","Opening","Verb"),listOf("W-question","Weißt du, wo ...","at the end"),listOf("Yes/no","Ich weiß nicht, ob ...","at the end")),
-            t("Question word examples","نمونهٔ واژه‌های پرسشی",listOf("Direct","Indirect clause"),listOf("Wo arbeitet sie?","..., wo sie arbeitet."),listOf("Wann fährt der Zug?","..., wann der Zug fährt."),listOf("Hat er Zeit?","..., ob er Zeit hat."),listOf("Was kostet das?","..., was das kostet."))
+        "indirect questions" in k -> listOf(
+            t("W-question word order","ترتیب پرسش غیرمستقیم با کلمهٔ پرسشی",listOf("Direct question","Indirect clause","Verb"),listOf("Wo arbeitet sie?","..., wo sie arbeitet.","at end"),listOf("Wann fährt der Zug?","..., wann der Zug fährt.","at end"),listOf("Was kostet das?","..., was das kostet.","at end")),
+            t("Question-word or ob","کلمهٔ پرسشی یا ob",listOf("Question type","Use","Example"),listOf("W-question","keep the W-word","..., wo er wohnt."),listOf("Yes/no","use ob","..., ob er Zeit hat."))
+        )
+        "yes/no indirect" in k -> listOf(
+            t("ob clause","جملهٔ وابسته با ob",listOf("Part","Position","Example"),listOf("ob","starts clause","..., ob"),listOf("Subject","after ob","..., ob du"),listOf("Finite verb","at end","..., ob du Zeit hast.")),
+            t("Direct to indirect","تبدیل پرسش مستقیم به غیرمستقیم",listOf("Direct","Indirect"),listOf("Hast du Zeit?","..., ob du Zeit hast."),listOf("Ist das wichtig?","..., ob das wichtig ist."))
+        )
+        "possessive forms" in k -> listOf(
+            t("dein and Ihr","dein و Ihr",listOf("Form","Address","Example"),listOf("dein","informal singular","dein Wagen"),listOf("Ihr","formal Sie","Ihr Wagen"),listOf("ihr","her / their","ihre Freunde")),
+            t("Possessive endings","پسوندهای ضمیر ملکی",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","dein","dein","deine","deine"),listOf("Accusative","deinen","dein","deine","deine"),listOf("Dative","deinem","deinem","deiner","deinen"))
         )
         "wem and wen" in k -> listOf(
             t("Wem or wen?","تفاوت wem و wen",listOf("Question","Case","Example"),listOf("Wem?","Dative","Wem gehört das Buch?"),listOf("Wen?","Accusative","Wen besuchst du?"),listOf("Was?","Accusative thing","Was kaufst du?")),
-            t("Personal pronoun contrast","مقایسهٔ ضمیرها",listOf("Nominative","Accusative","Dative"),listOf("ich","mich","mir"),listOf("du","dich","dir"),listOf("er","ihn","ihm"),listOf("sie","sie","ihr"),listOf("wir","uns","uns"))
+            t("Personal pronouns","ضمیرهای شخصی در سه حالت",listOf("Nominative","Accusative","Dative"),listOf("ich","mich","mir"),listOf("du","dich","dir"),listOf("er","ihn","ihm"),listOf("sie","sie","ihr"),listOf("wir","uns","uns"))
         )
         "passive" in k -> listOf(
             t("Present passive","مجهول زمان حال",listOf("Person","werden","Example"),listOf("ich","werde","Der Brief wird geschrieben."),listOf("du","wirst","Die Briefe werden geschrieben."),listOf("er/sie/es","wird","Das Essen wird gekocht."),listOf("wir","werden","Die E-Mail wird gesendet."),listOf("ihr","werdet","Das Haus wird gebaut."),listOf("sie/Sie","werden","Die Aufgabe wird erklärt.")),
             t("Active to passive","تبدیل معلوم به مجهول",listOf("Active","Passive"),listOf("Der Computer speichert den Text.","Der Text wird gespeichert."),listOf("Die Firma produziert Autos.","Autos werden produziert."),listOf("Man repariert das Fahrrad.","Das Fahrrad wird repariert."))
         )
-        "an, in, auf" in k -> listOf(
-            t("Location vs destination","مکان ثابت در برابر مقصد",listOf("Preposition","Dative: where?","Accusative: where to?"),listOf("an","an dem See / am See","an den See"),listOf("in","in dem Süden / im Süden","in den Süden"),listOf("auf","auf dem Berg","auf den Berg")),
-            t("Common contractions","شکل‌های کوتاه‌شده",listOf("Full form","Short form","Example"),listOf("an dem","am","am Meer"),listOf("in dem","im","im Ausland"),listOf("an das","ans","ans Meer"),listOf("in das","ins","ins Hotel"),listOf("auf das","aufs","aufs Land"))
-        )
-        "aus, von and bis" in k -> listOf(
-            t("Origin and endpoint","مبدأ و نقطهٔ پایان",listOf("Preposition","Meaning","Example"),listOf("aus + Dative","from inside / origin","aus dem Haus"),listOf("von + Dative","from a point/person","vom Bahnhof"),listOf("bis zu + Dative","up to / as far as","bis zum Park")),
-            t("Contractions with zu","ترکیب‌های zu",listOf("Full form","Contraction","Example"),listOf("zu dem","zum","zum Bahnhof"),listOf("zu der","zur","zur Schule"),listOf("von dem","vom","vom Arzt"))
-        )
         else -> listOf(
-            t("Sentence structure","ساختار جمله",listOf("Element","Rule","Example"),listOf("Finite verb","position 2","Heute lerne ich."),listOf("Subject","can follow verb","Heute lerne ich Deutsch."),listOf("Infinitive","clause end","Ich möchte Deutsch lernen.")),
-            t("Quick reference","مرجع سریع",listOf("Question","Grammar focus","Example"),listOf("Wer?","Nominative","Der Mann kommt."),listOf("Wen? / Was?","Accusative","Ich sehe den Mann."),listOf("Wem?","Dative","Ich helfe dem Mann."))
+            t("Grammar pattern","الگوی گرامری",listOf("Element","Rule","Example"),listOf("Subject","identify who or what","Der Mann"),listOf("Finite verb","conjugated to match subject","arbeitet"),listOf("Other elements","follow case and word order","heute im Büro.")),
+            t("Check the form","بررسی شکل دستوری",listOf("Check","Question","Reminder"),listOf("Case","Which case does the verb/preposition require?","Nominative / Accusative / Dative"),listOf("Ending","Does the article/adjective match?","gender + number + case"),listOf("Word order","Where is the finite verb?","position 2 or clause end"))
         )
     }
 }
