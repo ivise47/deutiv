@@ -113,8 +113,7 @@ private fun DeutivApp() {
         Text(if (fa) "گرامر آلمانی را قدم‌به‌قدم یاد بگیر." else "Build your German grammar, one step at a time.", style = MaterialTheme.typography.titleMedium)
         Card(Modifier.fillMaxWidth().clickable { open() }, shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(Icons.Default.MenuBook, null, Modifier.size(36.dp))
-                Text(if (fa) "مرور گرامر" else "Grammar review", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(if (fa) "مرور گرامر" else "Grammar review", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(if (fa) "۱۲ درس کامل، مثال‌های آلمانی و آزمون‌های آفلاین" else "12 detailed lessons, German examples and offline quizzes.")
                 Text(if (fa) "انتخاب سطح ←" else "Choose a level →", fontWeight = FontWeight.Bold)
             }
@@ -167,7 +166,7 @@ private fun DeutivApp() {
 }
 @Composable
 private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Modifier) {
-    val rulePattern = Regex("[A-Za-zÄÖÜäöüß0-9_-]+\\s*(?:→|/|↔)\\s*[A-Za-zÄÖÜäöüß0-9_-]+(?:[،,]\\s*[A-Za-zÄÖÜäöüß0-9_-]+\\s*(?:→|/|↔)\\s*[A-Za-zÄÖÜäöüß0-9_-]+)*")
+    val rulePattern = Regex("[A-Za-zÄÖÜäöüß0-9_-]+\\s*(?:→|/|↔|یا|و)\\s*[A-Za-zÄÖÜäöüß0-9_-]+(?:[،,]\\s*[A-Za-zÄÖÜäöüß0-9_-]+\\s*(?:→|/|↔)\\s*[A-Za-zÄÖÜäöüß0-9_-]+)*")
     val matches = rulePattern.findAll(value).toList()
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
         if (matches.isEmpty()) {
