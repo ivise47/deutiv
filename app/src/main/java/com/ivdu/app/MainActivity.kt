@@ -391,7 +391,13 @@ private fun PrepositionVisual(fa: Boolean) {
         lesson.sections.forEachIndexed { index, section ->
             HorizontalDivider(Modifier.padding(vertical = 17.dp))
             Text(if (fa) section.titleFa else section.titleEn, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            LessonParagraph(if (fa) section.fa else section.en, fa, Modifier.padding(top = 10.dp))
+            val explanation = if (fa) section.fa else section.en
+            val paragraphs = explanation.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
+            if (paragraphs.isNotEmpty()) LessonParagraph(paragraphs.first(), fa, Modifier.padding(top = 10.dp))
+            GrammarStructureCard(section.titleEn, fa)
+            val examples = if (fa) section.examplesFa else section.examplesEn
+            examples.take(2).forEach { ExampleCard(it, fa) }
+            paragraphs.drop(1).forEach { LessonParagraph(it, fa, Modifier.padding(top = 10.dp)) }
             if (section.titleEn.contains("two-way prepositions", ignoreCase = true) || section.titleEn.contains("position and placement", ignoreCase = true)) {
                 PrepositionVisual(fa)
             }
@@ -399,7 +405,7 @@ private fun PrepositionVisual(fa: Boolean) {
                 Card(Modifier.fillMaxWidth().padding(top = 12.dp), shape = RoundedCornerShape(13.dp)) {
                     Column(Modifier.padding(8.dp)) {
                         Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(8.dp))) {
-                            section.headers.forEach { Text(it, Modifier.weight(1f).padding(9.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center) }
+                            section.headers.forEach { Text(grammarCell(it, fa), Modifier.weight(1f).padding(9.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center) }
                         }
                         section.rows.forEachIndexed { rowIndex, row ->
                             Row(Modifier.fillMaxWidth().background(if (rowIndex % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))) {
@@ -426,12 +432,9 @@ private fun PrepositionVisual(fa: Boolean) {
                     }
                 }
             }
-            Text(if (fa) "مثال‌ها" else "Examples", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 13.dp))
-            val examples = if (fa) section.examplesFa else section.examplesEn
-            examples.forEach { example ->
-                Card(Modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                    LessonParagraph(example, fa, Modifier.padding(12.dp))
-                }
+            if (examples.size > 2) {
+                Text(if (fa) "مثال‌های بیشتر" else "More examples", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 13.dp))
+                examples.drop(2).forEach { ExampleCard(it, fa) }
             }
         }
         Button(quiz, Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 25.dp), shape = RoundedCornerShape(13.dp)) {
