@@ -1,8 +1,10 @@
 package com.ivdu.app
 
 import android.os.Bundle
+import android.app.Activity
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -20,6 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,7 +44,8 @@ private fun DeutivApp() {
     var page by remember { mutableStateOf("home") }
     var lessonNo by remember { mutableIntStateOf(1) }
     val fa = language == "fa"
-    val scheme = if (dark) darkColorScheme(primary = Color(0xFF39C9C0), background = Color(0xFF101A2B), surface = Color(0xFF192943)) else lightColorScheme(primary = Color(0xFF173B69), secondary = Color(0xFF0BAFA7), background = Color(0xFFF6F8FC), surface = Color.White)
+    BackHandler(enabled = true) { (context as? Activity)?.finish() }
+    val scheme = if (dark) darkColorScheme(primary = Color(0xFF8CB8D8), onPrimary = Color(0xFF10263A), secondary = Color(0xFF83BDB6), background = Color(0xFF111A25), surface = Color(0xFF1B2735), surfaceVariant = Color(0xFF263545), primaryContainer = Color(0xFF29445A), secondaryContainer = Color(0xFF29433F)) else lightColorScheme(primary = Color(0xFF244C72), secondary = Color(0xFF397F7A), background = Color(0xFFF5F7F8), surface = Color.White, primaryContainer = Color(0xFFE6EEF4), secondaryContainer = Color(0xFFE7F1EF))
     MaterialTheme(colorScheme = scheme) {
         CompositionLocalProvider(LocalLayoutDirection provides if (fa) LayoutDirection.Rtl else LayoutDirection.Ltr) {
             Scaffold(bottomBar = {
@@ -69,7 +77,7 @@ private fun DeutivApp() {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Spacer(Modifier.height(8.dp))
         Text("Deutiv", fontSize = 42.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
-        Text(if (fa) "یادگیری دقیق و سادهٔ گرامر آلمانی" else "German grammar, made clear.", style = MaterialTheme.typography.titleMedium)
+        Text(if (fa) "گرامر آلمانی را قدم‌به‌قدم یاد بگیر." else "Build your German grammar, one step at a time.", style = MaterialTheme.typography.titleMedium)
         Card(Modifier.fillMaxWidth().clickable { open() }, shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(Icons.Default.MenuBook, null, Modifier.size(36.dp))
@@ -78,8 +86,7 @@ private fun DeutivApp() {
                 Text(if (fa) "انتخاب سطح ←" else "Choose a level →", fontWeight = FontWeight.Bold)
             }
         }
-        Text(if (fa) "یادگیری با سرعت خودت" else "Learn at your own pace", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text(if (fa) "توضیحات دوزبانه، جدول‌های کاربردی و تمرین؛ بدون نیاز به اینترنت." else "Bilingual explanations, useful tables and practice — no internet required.")
+        Text(if (fa) "از یک درس شروع کن و با تمرین پیش برو." else "Start with a lesson and learn through practice.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 @Composable private fun LevelsScreen(fa: Boolean, back: () -> Unit, choose: () -> Unit, modifier: Modifier = Modifier) {
@@ -100,7 +107,15 @@ private fun DeutivApp() {
 }
 @Composable private fun LessonsScreen(fa: Boolean, back: () -> Unit, choose: (Int) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-        Header("Starten Via · A2", back)
+        Surface(modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+            Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, if (fa) "بازگشت" else "Back") }
+                Column(Modifier.weight(1f)) {
+                    Text("Starten Via", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Text(if (fa) "A2 · فهرست درس‌ها" else "A2 · Lessons", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
+            }
+        }
         Text(if (fa) "یک درس را انتخاب کن" else "Choose a lesson")
         courseLessons.forEach { lesson ->
             Card(Modifier.fillMaxWidth().padding(top = 9.dp).clickable { choose(lesson.number) }, shape = RoundedCornerShape(16.dp)) {
@@ -117,6 +132,21 @@ private fun DeutivApp() {
         }
     }
 }
+@Composable
+private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Modifier) {
+    val annotated = buildAnnotatedString {
+        val latin = Regex("[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9_-]*")
+        var cursor = 0
+        latin.findAll(value).forEach { match ->
+            append(value.substring(cursor, match.range.first))
+            withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary, background = MaterialTheme.colorScheme.primaryContainer, fontWeight = FontWeight.SemiBold)) { append(match.value) }
+            cursor = match.range.last + 1
+        }
+        append(value.substring(cursor))
+    }
+    Text(annotated, modifier = modifier.fillMaxWidth(), lineHeight = 28.sp, textAlign = TextAlign.Start, style = MaterialTheme.typography.bodyLarge.copy(textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
+}
+
 @Composable private fun LessonScreen(lesson: Lesson, fa: Boolean, back: () -> Unit, quiz: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Header(if (fa) "درس ${lesson.number}" else "Lesson ${lesson.number}", back)
@@ -131,14 +161,17 @@ private fun DeutivApp() {
         lesson.sections.forEachIndexed { index, section ->
             HorizontalDivider(Modifier.padding(vertical = 17.dp))
             Text(if (fa) section.titleFa else section.titleEn, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text(if (fa) section.fa else section.en, Modifier.padding(top = 10.dp), lineHeight = 26.sp)
+            LessonParagraph(if (fa) section.fa else section.en, fa, Modifier.padding(top = 10.dp))
             if (section.headers.isNotEmpty()) {
                 Card(Modifier.fillMaxWidth().padding(top = 12.dp), shape = RoundedCornerShape(13.dp)) {
-                    Column(Modifier.padding(9.dp)) {
-                        Row { section.headers.forEach { Text(it, Modifier.weight(1f).padding(5.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium) } }
-                        HorizontalDivider()
-                        section.rows.forEach { row ->
-                            Row { row.forEach { Text(it, Modifier.weight(1f).padding(5.dp), style = MaterialTheme.typography.bodySmall) } }
+                    Column(Modifier.padding(8.dp)) {
+                        Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(8.dp))) {
+                            section.headers.forEach { Text(it, Modifier.weight(1f).padding(9.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center) }
+                        }
+                        section.rows.forEachIndexed { rowIndex, row ->
+                            Row(Modifier.fillMaxWidth().background(if (rowIndex % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))) {
+                                row.forEach { Text(it, Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
+                            }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     }
