@@ -148,6 +148,28 @@ private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Mod
     Text(annotated, modifier = modifier.fillMaxWidth(), lineHeight = 28.sp, textAlign = TextAlign.Start, style = MaterialTheme.typography.bodyLarge.copy(textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
 }
 
+private fun grammarCell(value: String, fa: Boolean): String {
+    if (!fa) return value
+    return when (value) {
+        "Gender / person" -> "جنسیت / شخص"; "Article / pronoun" -> "آرتیکل / ضمیر"; "Example" -> "مثال"
+        "Masculine" -> "مذکر"; "Feminine" -> "مؤنث"; "Neuter" -> "خنثی"; "Plural" -> "جمع"
+        "Question" -> "پرسش"; "What it identifies" -> "کاربرد"; "Recipient / person" -> "گیرنده / شخص"
+        "Accusative person" -> "شخص در آکوزاتیو"; "Accusative thing" -> "چیز در آکوزاتیو"
+        "Use" -> "کاربرد"; "Location" -> "مکان ثابت"; "Destination" -> "مقصد / حرکت"; "Fixed preposition" -> "حرف اضافهٔ ثابت"
+        "Case" -> "حالت"; "Dative" -> "داتیو"; "Akkusativ" -> "آکوزاتیو"; "Accusative" -> "آکوزاتیو"
+        "Gender" -> "جنسیت"; "Dativ" -> "داتیو"; "Infinitive" -> "مصدر"; "Partizip II" -> "اسم مفعول"
+        "Auxiliary" -> "فعل کمکی"; "Person" -> "شخص"; "Form / auxiliary" -> "صرف / فعل کمکی"
+        "Verb position" -> "جایگاه فعل"; "Element" -> "جزء جمله"; "Position" -> "جایگاه"
+        "Context" -> "ساختار"; "Degree" -> "درجه"; "Pattern" -> "الگو"; "Positive" -> "ساده"
+        "Comparative" -> "تفضیلی"; "Equality" -> "برابری"; "Superlative" -> "عالی"
+        "Clause type" -> "نوع جمله"; "Connector" -> "پیونددهنده"; "Function" -> "کارکرد"; "Reason" -> "دلیل"
+        "Consequence" -> "نتیجه"; "Condition" -> "شرط"; "At the end" -> "در انتهای جمله"
+        "Main clause" -> "جملهٔ اصلی"; "Subordinate clause" -> "جملهٔ وابسته"; "Subordinate first" -> "ابتدا جملهٔ وابسته"
+        "Statement" -> "خبری"; "Time first" -> "قید زمان در ابتدا"; "Verb at end" -> "فعل در انتها"
+        "Verb position 2" -> "فعل در جایگاه دوم"; "Final position" -> "انتهای جمله"
+        else -> value
+    }
+}
 @Composable private fun LessonScreen(lesson: Lesson, fa: Boolean, back: () -> Unit, quiz: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Header(if (fa) "درس ${lesson.number}" else "Lesson ${lesson.number}", back)
@@ -171,7 +193,7 @@ private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Mod
                         }
                         section.rows.forEachIndexed { rowIndex, row ->
                             Row(Modifier.fillMaxWidth().background(if (rowIndex % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))) {
-                                row.forEach { Text(it, Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
+                                row.forEach { Text(grammarCell(it, fa), Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
@@ -183,7 +205,7 @@ private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Mod
                     Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Text(if (fa) table.titleFa else table.titleEn, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 4.dp, top = 3.dp))
                         Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(8.dp))) {
-                            table.headers.forEach { Text(it, Modifier.weight(1f).padding(8.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
+                            table.headers.forEach { Text(grammarCell(it, fa), Modifier.weight(1f).padding(8.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
                         }
                         table.rows.forEachIndexed { rowIndex, row ->
                             Row(Modifier.fillMaxWidth().background(if (rowIndex % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f))) {
