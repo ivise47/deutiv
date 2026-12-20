@@ -61,7 +61,7 @@ private fun sectionTables(te: String, tf: String): List<GrammarTable> {
         )
         "two-way prepositions" in k || "an, in, auf" in k -> listOf(
             t("Wo or Wohin?","تفاوت مکان و مقصد",listOf("Question","Case","Example"),listOf("Wo? (where?)","Dative","Das Buch liegt auf dem Tisch."),listOf("Wohin? (where to?)","Accusative","Ich lege das Buch auf den Tisch.")),
-            t("Two-way prepositions","حروف اضافهٔ دوحالته",listOf("Preposition","Dative: location","Accusative: destination"),listOf("an","an der Wand","an die Wand"),listOf("auf","auf dem Tisch","auf den Tisch"),listOf("in","im Zimmer","ins Zimmer"),listOf("unter","unter dem Bett","unter das Bett"),listOf("neben","neben dem Sofa","neben das Sofa"),listOf("vor","vor dem Haus","vor das Haus"))
+            t("Two-way prepositions","حروف اضافهٔ دوحالته",listOf("Preposition","Dative: location","Accusative: destination"),listOf("an","an der Wand","an die Wand"),listOf("auf","auf dem Tisch","auf den Tisch"),listOf("in","im Zimmer","ins Zimmer"),listOf("unter","unter dem Bett","unter das Bett"),listOf("neben","neben dem Sofa","neben das Sofa"),listOf("vor","vor dem Haus","vor das Haus"),listOf("hinter","hinter dem Haus","hinter das Haus"),listOf("über","über dem Tisch","über den Tisch"),listOf("zwischen","zwischen den Stühlen","zwischen die Stühle"))
         )
         "position and placement" in k -> listOf(
             t("Position vs placement verbs","فعل‌های وضعیت و قراردادن",listOf("Position","Placement","Meaning"),listOf("liegen","legen","افقی قرار داشتن / گذاشتن"),listOf("stehen","stellen","عمودی قرار داشتن / گذاشتن"),listOf("sitzen","setzen","نشسته بودن / نشاندن"),listOf("hängen","hängen","آویزان بودن / آویزان کردن")),
@@ -76,7 +76,7 @@ private fun sectionTables(te: String, tf: String): List<GrammarTable> {
             t("Replacing a repeated noun","جایگزینی اسم تکراری",listOf("Original","Replacement","Example"),listOf("der Löffel","einer","Hier ist einer."),listOf("die Tüte","eine","Ich nehme eine."),listOf("das Messer","eins","Ich brauche eins."),listOf("die Gläser","welche","Ich habe welche."))
         )
         "konjunktiv ii" in k -> listOf(
-            t("Konjunktiv II forms","صرف Konjunktiv II",listOf("Infinitive","ich","du","er/sie/es","wir"),listOf("haben","hätte","hättest","hätte","hätten"),listOf("können","könnte","könntest","könnte","könnten"),listOf("sein","wäre","wär(e)st","wäre","wären")),
+            t("Konjunktiv II forms","صرف Konjunktiv II",listOf("Infinitive","ich","du","er/sie/es","wir"),listOf("haben","hätte","hättest","hätte","hätten"),listOf("können","könnte","könntest","könnte","könnten"),listOf("sein","wäre","wärst","wäre","wären")),
             t("Polite request and wish","درخواست مؤدبانه و آرزو",listOf("Function","Pattern","Example"),listOf("Wish","Ich hätte gern ...","Ich hätte gern einen Tee."),listOf("Polite request","Könnten Sie ...?","Könnten Sie mir helfen?"),listOf("Hypothetical state","Wenn ich ... wäre","Wenn ich reich wäre, ..."))
         )
         "reflexive" in k -> listOf(
@@ -737,7 +737,7 @@ qa("Complete: Gestern ___ ich bis sechs Uhr. (arbeiten)","کامل کن: Gestern
 qa("Complete: Er ___ viel mit seiner Kollegin. (reden)","کامل کن: Er ___ viel mit seiner Kollegin. (reden)",listOf("redete","redet","geredet","redeten"),0,"Reden forms er redete in the Präteritum.","شکل Präteritum برای er برابر redete است."),
 qa("Choose the correct Präteritum: du ___ gestern spät nach Hause. (kommen)","گذشتهٔ درست را انتخاب کن: du ___ gestern spät nach Hause. (kommen)",listOf("kam","kamst","kamen","kommt"),1,"The du form of kommen is kamst.","شکل du از kommen در گذشته kamst است."),
 qa("Complete: Wir ___ lange an das Gespräch. (denken)","کامل کن: Wir ___ lange an das Gespräch. (denken)",listOf("dachten","denkten","denken","gedacht"),0,"Denken is a mixed verb: wir dachten.","denken فعل مختلط است: wir dachten."),
-qa("Complete: Er ___ mit dem Lehrer. (sprechen)","کامل کن: Er ___ mit dem Lehrer. (sprechen)",listOf("sprach","sprech­te","gesprochen","spricht"),0,"The irregular Präteritum form is er sprach.","شکل بی‌قاعدهٔ Präteritum برابر er sprach است."),
+qa("Complete: Er ___ mit dem Lehrer. (sprechen)","کامل کن: Er ___ mit dem Lehrer. (sprechen)",listOf("sprach","sprechte","gesprochen","spricht"),0,"The irregular Präteritum form is er sprach.","شکل بی‌قاعدهٔ Präteritum برابر er sprach است."),
 qa("Choose the correct Präteritum form: Ihr ___ früh aufstehen. (müssen)","شکل درست Präteritum را انتخاب کن: Ihr ___ früh aufstehen. (müssen)",listOf("musstest","mussten","musstet","musste"),2,"The ihr form is musstet.","شکل فعل برای ihr برابر musstet است."),
 qa("Complete: Als Kind ___ ich lange draußen spielen. (dürfen)","کامل کن: Als Kind ___ ich lange draußen spielen. (dürfen)",listOf("durfte","durftest","durften","dürfte"),0,"The Präteritum form for ich is durfte.","شکل Präteritum برای ich برابر durfte است."),
 qa("Which sentence gives advice rather than a direct command?","کدام جمله توصیه می‌کند و دستور مستقیم نیست؟",listOf("Schlaf mehr!","Du solltest mehr schlafen.","Du schläfst mehr!","Mehr schlafen!"),1,"Solltest expresses softer advice.","solltest توصیه‌ای ملایم‌تر و غیرمستقیم بیان می‌کند."),
