@@ -30,19 +30,82 @@ class MainActivity : ComponentActivity() {
 }
 
 private data class Question(val text: String, val options: List<String>, val answer: Int, val why: String)
-private data class Lesson(val number: Int, val title: String, val topics: List<String>, val explanation: String, val questions: List<Question>)
+private data class GrammarSection(
+    val title: String,
+    val explanation: String,
+    val examples: List<String> = emptyList(),
+    val headers: List<String> = emptyList(),
+    val rows: List<List<String>> = emptyList()
+)
+private data class Lesson(
+    val number: Int,
+    val title: String,
+    val topics: List<String>,
+    val sections: List<GrammarSection>,
+    val questions: List<Question>
+)
 
 private val courseLessons = (1..12).map { n ->
-    Lesson(
+    if (n == 3) Lesson(
+        3,
+        "Familie und Freunde",
+        listOf("Regular verbs in the Präteritum", "Irregular verbs in the Präteritum", "Using sollte for advice", "Opposites of adjectives"),
+        listOf(
+            GrammarSection(
+                "1. Regular verbs in the Präteritum",
+                "The Präteritum is a past tense. In written German it is common in stories and reports. Regular (weak) verbs form it by adding -te to the verb stem, followed by the personal endings. For sagen, the stem is sag- and the past form is sagte.",
+                listOf("Ich sagte die Wahrheit. — I told the truth.", "Wir lernten zusammen. — We studied together.", "Sie machte gestern Sport. — She did sports yesterday."),
+                listOf("Person", "sagen"),
+                listOf(listOf("ich", "sagte"), listOf("du", "sagtest"), listOf("er / sie / es", "sagte"), listOf("wir", "sagten"), listOf("ihr", "sagtet"), listOf("sie / Sie", "sagten"))
+            ),
+            GrammarSection(
+                "2. Important irregular verbs in the Präteritum",
+                "Irregular (strong) verbs often change their vowel in the Präteritum. Their forms must be learned individually. The personal endings are not always identical to those of regular verbs.",
+                listOf("Ich war gestern zu Hause. — I was at home yesterday.", "Er hatte keine Zeit. — He had no time.", "Wir kamen spät an. — We arrived late.", "Sie dachte an ihre Familie. — She thought about her family."),
+                listOf("Infinitive", "ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"),
+                listOf(
+                    listOf("dürfen", "durfte", "durftest", "durfte", "durften", "durftet", "durften"),
+                    listOf("denken", "dachte", "dachtest", "dachte", "dachten", "dachtet", "dachten"),
+                    listOf("kennen", "kannte", "kanntest", "kannte", "kannten", "kanntet", "kannten"),
+                    listOf("sprechen", "sprach", "sprachst", "sprach", "sprachen", "spracht", "sprachen"),
+                    listOf("kommen", "kam", "kamst", "kam", "kamen", "kamt", "kamen"),
+                    listOf("sein", "war", "warst", "war", "waren", "wart", "waren"),
+                    listOf("haben", "hatte", "hattest", "hatte", "hatten", "hattet", "hatten")
+                )
+            ),
+            GrammarSection(
+                "3. Giving advice with sollte",
+                "Use sollte (the Konjunktiv II form of sollen) to give a suggestion or friendly advice. It is softer and less direct than a command. Conjugate sollte according to the subject.",
+                listOf("Du solltest mehr schlafen. — You should sleep more.", "Ihr solltet mit euren Freunden sprechen. — You should talk to your friends.", "Man sollte regelmäßig Sport machen. — One should exercise regularly."),
+                listOf("Person", "sollen → sollte"),
+                listOf(listOf("ich", "sollte"), listOf("du", "solltest"), listOf("er / sie / es", "sollte"), listOf("wir", "sollten"), listOf("ihr", "solltet"), listOf("sie / Sie", "sollten"))
+            ),
+            GrammarSection(
+                "4. Adjective opposites",
+                "Some adjectives form their opposite with the prefix un-. Learn the pairs below. Not every adjective uses un-, so learn each pair as vocabulary.",
+                listOf("Er ist freundlich, aber sein Bruder ist unfreundlich. — He is friendly, but his brother is unfriendly.", "Das ist praktisch, aber nicht unpraktisch. — That is practical, not impractical."),
+                listOf("Adjective", "Opposite"),
+                listOf(listOf("freundlich", "unfreundlich"), listOf("sympathisch", "unsympathisch"), listOf("praktisch", "unpraktisch"))
+            )
+        ),
+        listOf(
+            Question("Choose the correct Präteritum form: Ich ___ meiner Freundin die Wahrheit. (sagen)", listOf("sage", "sagte", "gesagt", "sagtest"), 1, "Sagen is a regular verb. Its Präteritum stem is sag- + -te: ich sagte."),
+            Question("Choose the correct form: Du ___ gestern sehr müde. (sein)", listOf("war", "warst", "warstest", "bist"), 1, "The Präteritum of sein for du is warst."),
+            Question("Complete: Wir ___ am Samstag nach Hause. (kommen)", listOf("kamen", "kommt", "kommten", "gekommen"), 0, "Kommen is irregular: ich kam, wir kamen."),
+            Question("Which is the correct Präteritum form of haben for ihr?", listOf("hattet", "hatten", "hattest", "hatte"), 0, "The correct form is ihr hattet."),
+            Question("Complete the advice: Du ___ mehr schlafen.", listOf("sollte", "solltest", "solltet", "sollten"), 1, "With du, sollte takes the ending -st: du solltest."),
+            Question("Complete: Ihr ___ mit euren Freunden sprechen.", listOf("sollte", "solltest", "solltet", "sollten"), 2, "With ihr, the correct form is solltet."),
+            Question("What is the opposite of freundlich?", listOf("praktisch", "sympathisch", "unfreundlich", "unsympathisch"), 2, "The opposite of freundlich is unfreundlich."),
+            Question("What is the opposite of sympathisch?", listOf("unsympathisch", "unpraktisch", "unfreundlich", "praktisch"), 0, "The opposite of sympathisch is unsympathisch."),
+            Question("Choose the correct sentence in the Präteritum.", listOf("Wir sprechen gestern.", "Wir sprachen gestern.", "Wir gesprechen gestern.", "Wir sprach gestern."), 1, "Sprechen is irregular: wir sprachen."),
+            Question("Choose the correct form: Er ___ an seine Familie. (denken)", listOf("denkte", "dachte", "denkst", "gedacht"), 1, "Denken has the Präteritum form dachte; it is not *denkte.")
+        )
+    ) else Lesson(
         n,
-        if (n == 3) "Familie und Freunde" else "Lesson " + n,
-        if (n == 3) listOf("Regular and irregular verbs", "Präteritum", "Adjective opposites", "Adjective endings") else listOf("Grammar topic 1", "Grammar topic 2"),
-        if (n == 3) "This lesson covers regular and irregular verbs in the Präteritum, adjective opposites and adjective endings. Full textbook-based explanations, tables and examples will be inserted as the lesson pages are transcribed." else "The complete lesson notes will be added from the original Starten wir! A2 material. The app structure is ready for detailed explanations, examples and tables.",
-        if (n == 3) listOf(
-            Question("Which is the Präteritum form of haben for ich?", listOf("hatte", "habe", "hat", "habt"), 0, "The Präteritum form of haben for ich is hatte."),
-            Question("Choose the correct form: ich ___ (sein).", listOf("bin", "war", "wäre", "gewesen"), 1, "The Präteritum form of sein for ich is war."),
-            Question("What is the opposite of freundlich?", listOf("sympathisch", "unfreundlich", "glücklich", "praktisch"), 1, "Unfreundlich is the direct opposite of freundlich.")
-        ) else emptyList()
+        "Lesson $n",
+        listOf("Textbook content to be added"),
+        emptyList(),
+        emptyList()
     )
 }
 
@@ -143,20 +206,50 @@ private fun IvduApp() {
         Text("In this lesson", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 20.dp))
         lesson.topics.forEachIndexed { i, topic ->
             Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) { Text((i + 1).toString(), Modifier.padding(horizontal = 11.dp, vertical = 6.dp), fontWeight = FontWeight.Bold) }
+                Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
+                    Text((i + 1).toString(), Modifier.padding(horizontal = 11.dp, vertical = 6.dp), fontWeight = FontWeight.Bold)
+                }
                 Text(topic, Modifier.padding(start = 12.dp))
             }
         }
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-        Text("Grammar notes", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text(lesson.explanation, Modifier.padding(top = 10.dp), lineHeight = 25.sp)
-        Card(Modifier.fillMaxWidth().padding(top = 14.dp), shape = RoundedCornerShape(16.dp)) {
-            Column(Modifier.padding(16.dp)) {
-                Text("Examples and tables", fontWeight = FontWeight.Bold)
-                Text("Detailed examples and grammar tables will be displayed here.", Modifier.padding(top = 8.dp))
+        if (lesson.sections.isEmpty()) {
+            Text("This lesson's textbook notes and test will be added after its pages are available.", modifier = Modifier.padding(top = 18.dp))
+        } else {
+            lesson.sections.forEachIndexed { index, section ->
+                HorizontalDivider(Modifier.padding(vertical = 18.dp))
+                Text(section.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(section.explanation, Modifier.padding(top = 10.dp), lineHeight = 25.sp)
+                if (section.headers.isNotEmpty()) {
+                    Card(Modifier.fillMaxWidth().padding(top = 12.dp), shape = RoundedCornerShape(14.dp)) {
+                        Column(Modifier.padding(10.dp)) {
+                            Row {
+                                section.headers.forEach { heading ->
+                                    Text(heading, Modifier.weight(1f).padding(5.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                            HorizontalDivider()
+                            section.rows.forEach { row ->
+                                Row {
+                                    row.forEach { cell ->
+                                        Text(cell, Modifier.weight(1f).padding(5.dp), style = MaterialTheme.typography.bodySmall)
+                                    }
+                                }
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            }
+                        }
+                    }
+                }
+                if (section.examples.isNotEmpty()) {
+                    Text("Examples", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
+                    section.examples.forEach { example ->
+                        Card(Modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                            Text(example, Modifier.padding(12.dp), lineHeight = 22.sp)
+                        }
+                    }
+                }
             }
         }
-        Button(quiz, Modifier.fillMaxWidth().padding(top = 24.dp), shape = RoundedCornerShape(14.dp)) {
+        Button(quiz, Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 24.dp), shape = RoundedCornerShape(14.dp)) {
             Icon(Icons.Default.Quiz, null); Spacer(Modifier.width(8.dp)); Text("Take lesson test")
         }
     }
