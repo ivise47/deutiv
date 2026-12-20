@@ -55,7 +55,15 @@ private fun DeutivApp() {
     var page by remember { mutableStateOf("home") }
     var lessonNo by remember { mutableIntStateOf(1) }
     val fa = language == "fa"
-    BackHandler(enabled = true) { (context as? Activity)?.finish() }
+    BackHandler(enabled = true) {
+        when (page) {
+            "quiz" -> page = "lesson"
+            "lesson" -> page = "lessons"
+            "lessons" -> page = "levels"
+            "levels", "settings" -> page = "home"
+            else -> (context as? Activity)?.finish()
+        }
+    }
     val scheme = if (dark) darkColorScheme(primary = Color(0xFF8CB8D8), onPrimary = Color(0xFF10263A), secondary = Color(0xFF83BDB6), background = Color(0xFF111A25), surface = Color(0xFF1B2735), surfaceVariant = Color(0xFF263545), primaryContainer = Color(0xFF29445A), secondaryContainer = Color(0xFF29433F)) else lightColorScheme(primary = Color(0xFF244C72), secondary = Color(0xFF397F7A), background = Color(0xFFF5F7F8), surface = Color.White, primaryContainer = Color(0xFFE6EEF4), secondaryContainer = Color(0xFFE7F1EF))
     val baseTypography = Typography()
     fun persianStyle(style: androidx.compose.ui.text.TextStyle) = style.copy(fontFamily = DeutivPersianFont)
@@ -476,8 +484,20 @@ private fun PrepositionVisual(fa: Boolean) {
             val paragraphs = explanation.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
             if (paragraphs.isNotEmpty()) LessonParagraph(paragraphs.first(), fa, Modifier.padding(top = 10.dp))
             GrammarStructureCard(section.titleEn, fa)
-            val baseExamples = if (fa) section.examplesFa else section.examplesEn
-            val addedExamples = additionalExamples(section.titleEn).map { if (fa) it.second else it.first }
+            // Keep each German sentence visible in Persian mode and pair it with its Persian translation.
+            val baseExamples = if (fa) {
+                section.examplesEn.mapIndexed { exampleIndex, englishLine ->
+                    val german = englishLine.substringBefore(" — ").ifBlank { englishLine }
+                    val translation = section.examplesFa.getOrNull(exampleIndex).orEmpty()
+                    if (translation.isBlank()) german else "$" + "german\\n" + "$" + "translation"
+                }
+            } else section.examplesEn
+            val addedExamples = additionalExamples(section.titleEn).map { pair ->
+                if (fa) {
+                    val german = pair.first.substringBefore(" — ").ifBlank { pair.first }
+                    "$" + "german\\n" + "$" + "{" + "pair.second}"
+                } else pair.first
+            }
             val examples = baseExamples + addedExamples
             examples.take(2).forEach { ExampleCard(it, fa) }
             paragraphs.drop(1).forEach { LessonParagraph(it, fa, Modifier.padding(top = 10.dp)) }
@@ -607,12 +627,22 @@ private fun PrepositionVisual(fa: Boolean) {
                 AboutRow(if (fa) "نام برنامه" else "App name", "Deutiv")
                 AboutRow(if (fa) "نسخه" else "Version", "1.1.0")
                 AboutRow(if (fa) "سازنده" else "Developer", "Mehdi Rahimi")
-                AboutRow("GitHub", "github.com/ivise47/deutiv")
+                AboutRow("GitHub", "github.com/ivise47/deutiv", onClick = {
+                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/ivise47/deutiv"))
+                    context.startActivity(intent)
+                })
             }
         }
         Text(if (fa) "تمام محتوای آموزشی به‌صورت آفلاین در برنامه قرار دارد." else "All learning content is bundled for offline use.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
-@Composable private fun AboutRow(label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) { Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant); Text(value, fontWeight = FontWeight.SemiBold) }
+@Composable private fun AboutRow(label: String, value: String, onClick: (() -> Unit)? = null) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(vertical = 3.dp)
+    ) {
+        Text(label, Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, fontWeight = FontWeight.SemiBold, color = if (onClick != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+        if (onClick != null) Icon(Icons.Default.OpenInNew, null, Modifier.padding(start = 6.dp).size(16.dp), tint = MaterialTheme.colorScheme.primary)
+    }
 }
