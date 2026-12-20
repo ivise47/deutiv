@@ -370,13 +370,43 @@ private fun sectionExamples(te: String): Pair<List<String>, List<String>> {
     }
     return pairs.zip(en).map { (de, translation) -> "$de — $translation" } to pairs.zip(fa).map { (de, tr) -> "$de — $tr" }
 }
+private fun structureTable(te: String): GrammarTable {
+    val k = te.lowercase()
+    fun table(title: String, fa: String, rows: List<List<String>>) = GrammarTable(title, fa, listOf("Part","Rule / position","Example"), rows)
+    return when {
+        "weil" in k || "indirect" in k || "ob" in k -> table("Sentence structure","ساختار جمله",listOf(listOf("Connector","weil / ob / W-word at start","..., weil ich Zeit habe."),listOf("Subject","after connector","..., ob du Zeit hast."),listOf("Finite verb","at clause end","..., wann der Zug kommt.")))
+        "dann" in k || "deshalb" in k -> table("Main-clause structure","ساختار جملهٔ اصلی",listOf(listOf("Position 1","time / connector","Dann / Deshalb"),listOf("Position 2","conjugated verb","gehe / bleibe"),listOf("After verb","subject if not already first","ich / wir")))
+        "modal" in k || "sollte" in k || "könnte" in k || "konjunktiv" in k -> table("Modal sentence frame","قالب جمله با فعل مُدال",listOf(listOf("Position 1","subject","Ich"),listOf("Position 2","conjugated modal","könnte"),listOf("Middle","object / adverb","dir heute"),listOf("End","infinitive","helfen.")))
+        "perfekt" in k -> table("Perfekt sentence frame","قالب جملهٔ Perfekt",listOf(listOf("Position 1","subject","Wir"),listOf("Position 2","haben / sein","sind"),listOf("Middle","other information","gestern nach Berlin"),listOf("End","Partizip II","gefahren.")))
+        "präteritum" in k -> table("Präteritum sentence frame","قالب جملهٔ Präteritum",listOf(listOf("Position 1","subject / time","Gestern"),listOf("Position 2","past-tense verb","arbeitete"),listOf("Rest","object / place","ich im Büro.")))
+        "reflexive" in k -> table("Reflexive sentence frame","قالب جملهٔ انعکاسی",listOf(listOf("Subject","person","Ich"),listOf("Finite verb","conjugated verb","interessiere"),listOf("Reflexive pronoun","match the subject","mich"),listOf("Prepositional phrase","fixed prep + case","für Musik.")))
+        "preposition" in k || "wo(r)" in k || "aus, von" in k || "für +" in k || "seit" in k -> table("Preposition phrase frame","قالب گروه حرف اضافه",listOf(listOf("Preposition","select the required preposition","mit / auf / von"),listOf("Article / pronoun","use the required case","dem / den / mir"),listOf("Noun / complement","complete the phrase","dem Bus.")))
+        "adjective" in k -> table("Adjective phrase frame","قالب گروه صفتی",listOf(listOf("Article","shows gender / case","ein / der / mit einem"),listOf("Adjective stem","add the correct ending","klein-"),listOf("Noun","matches gender and number","en Hund / es Haus.")))
+        "dative and accusative" in k -> table("Two-object sentence frame","قالب جملهٔ دو مفعولی",listOf(listOf("Subject","doer","Ich"),listOf("Verb","transfer / give","schenke"),listOf("Dative","recipient: to whom?","meiner Freundin"),listOf("Accusative","thing: what?","einen Laptop.")))
+        "passive" in k -> table("Present passive frame","قالب مجهول زمان حال",listOf(listOf("New subject","old accusative object","Der Text"),listOf("Finite werden","agree with new subject","wird"),listOf("Partizip II","at the end","gespeichert.")))
+        "lassen" in k -> table("lassen construction","ساختار lassen",listOf(listOf("Subject","person arranging the action","Ich"),listOf("lassen","conjugated","lasse"),listOf("Object","thing receiving the action","mein Fahrrad"),listOf("Infinitive","at the end","reparieren.")))
+        "euer" in k || "possessive" in k -> table("Possessive phrase frame","قالب گروه ملکی",listOf(listOf("Possessive stem","owner","euer- / dein- / Ihr-"),listOf("Ending","match the following noun","-e / -en / -em"),listOf("Noun","gender and case","eurem Vater.")))
+        "dieser" in k || "welcher" in k || "indefinite pronouns" in k -> table("Determiner / pronoun frame","قالب آرتیکل و ضمیر",listOf(listOf("Stem","dies- / welch- / ein-","dies-"),listOf("Ending","gender + case + number","-en / -em / -e"),listOf("Noun or replacement","complete the phrase","diesen Mantel.")))
+        else -> table("Sentence structure","ساختار جمله",listOf(listOf("Position 1","subject / time","Heute"),listOf("Position 2","conjugated verb","lerne"),listOf("Middle","object / place","ich Deutsch"),listOf("End","infinitive / separable prefix","—")))
+    }
+}
+private fun commonMistakesTable(te: String): GrammarTable {
+    val k = te.lowercase()
+    val rows = when {
+        "weil" in k || "indirect" in k || "ob" in k -> listOf(listOf("Verb in position 2","Wrong in subordinate clause","put finite verb at the end"),listOf("No comma","between clauses","add the comma"),listOf("ob with W-word","do not combine them","choose ob OR a W-word"))
+        "two-way" in k || "position and placement" in k -> listOf(listOf("Wo?","asks for a location","Dative"),listOf("Wohin?","asks for a destination","Accusative"),listOf("liegen / legen","state vs placement","do not interchange"))
+        "adjective" in k -> listOf(listOf("Wrong ending","check article + case","match gender / number / case"),listOf("Dative plural","adjective ending","usually -en"),listOf("Masculine accusative","after ein","-en"))
+        "perfekt" in k -> listOf(listOf("Wrong auxiliary","check verb meaning","movement / change often sein"),listOf("ge- with -ieren","do not add ge-","telefoniert"),listOf("Partizip II position","clause end","habe gelernt"))
+        "passive" in k -> listOf(listOf("Wrong werden form","match the new subject","Der Text wird"),listOf("Old object case","becomes nominative","den Text → der Text"),listOf("Partizip II","put it at the end","wird gespeichert"))
+        "reflexive" in k -> listOf(listOf("Wrong pronoun","match the subject","ich → mich / mir"),listOf("Wrong preposition","learn verb + prep","sich freuen auf"),listOf("Person vs thing","different question forms","auf wen / worauf"))
+        else -> listOf(listOf("Wrong case","check the verb / preposition","Wem? / Wen? / Wo?"),listOf("Wrong verb position","identify clause type","main clause / subordinate clause"),listOf("Wrong ending","check gender and number","article + adjective + noun"))
+    }
+    return GrammarTable("Common mistakes","اشتباه‌های رایج",listOf("Mistake","Why it is wrong","Correct check"),rows)
+}
 private fun sec(te:String,tf:String,en:String,fa:String,ee:List<String>,ff:List<String>,h:List<String> = emptyList(),r:List<List<String>> = emptyList()): GrammarSection {
     val (moreEn, moreFa) = sectionExamples(te)
     val focused = sectionTables(te,tf)
-    val reinforcement = listOf(
-        GrammarTable("Build the sentence","الگوی ساخت جمله",listOf("Step","What to do","Example"),listOf(listOf("1","Identify the subject","Ich / du / er ..."),listOf("2","Choose the required form","verb / article / case"),listOf("3","Place the finite verb correctly","Position 2 or clause end"))),
-        GrammarTable("Common checks","مواردی که باید بررسی شوند",listOf("Check","Question to ask","Reminder"),listOf(listOf("Form","Is the ending correct?","Match gender, number and case."),listOf("Word order","Where is the finite verb?","Main and subordinate clauses differ."),listOf("Meaning","Does the preposition fit?","Learn fixed verb-preposition pairs.")))
-    )
+    val reinforcement = listOf(structureTable(te), commonMistakesTable(te))
     return GrammarSection(te,tf,en,fa,ee + moreEn,ff + moreFa,h,r,focused + reinforcement)
 }
 private fun q(en:String,fa:String,opts:List<String>,fopts:List<String>,a:Int,why:String,fwhy:String)=Question(en,fa,opts,fopts,a,why,fwhy)
