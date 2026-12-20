@@ -598,7 +598,7 @@ private fun PrepositionVisual(fa: Boolean) {
     }
 }
 @Composable private fun SettingsScreen(fa: Boolean, dark: Boolean, setDark: (Boolean) -> Unit, setLanguage: (String) -> Unit, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
+    val context = LocalContext.current // Used to open the external project link in the browser.
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
         Header(if (fa) "تنظیمات" else "Settings")
         Text(if (fa) "زبان برنامه" else "App language", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
