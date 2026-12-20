@@ -57,7 +57,26 @@ private fun DeutivApp() {
     val fa = language == "fa"
     BackHandler(enabled = true) { (context as? Activity)?.finish() }
     val scheme = if (dark) darkColorScheme(primary = Color(0xFF8CB8D8), onPrimary = Color(0xFF10263A), secondary = Color(0xFF83BDB6), background = Color(0xFF111A25), surface = Color(0xFF1B2735), surfaceVariant = Color(0xFF263545), primaryContainer = Color(0xFF29445A), secondaryContainer = Color(0xFF29433F)) else lightColorScheme(primary = Color(0xFF244C72), secondary = Color(0xFF397F7A), background = Color(0xFFF5F7F8), surface = Color.White, primaryContainer = Color(0xFFE6EEF4), secondaryContainer = Color(0xFFE7F1EF))
-    MaterialTheme(colorScheme = scheme) {
+    val baseTypography = Typography()
+    fun persianStyle(style: androidx.compose.ui.text.TextStyle) = style.copy(fontFamily = DeutivPersianFont)
+    val appTypography = if (fa) baseTypography.copy(
+        displayLarge = persianStyle(baseTypography.displayLarge),
+        displayMedium = persianStyle(baseTypography.displayMedium),
+        displaySmall = persianStyle(baseTypography.displaySmall),
+        headlineLarge = persianStyle(baseTypography.headlineLarge),
+        headlineMedium = persianStyle(baseTypography.headlineMedium),
+        headlineSmall = persianStyle(baseTypography.headlineSmall),
+        titleLarge = persianStyle(baseTypography.titleLarge),
+        titleMedium = persianStyle(baseTypography.titleMedium),
+        titleSmall = persianStyle(baseTypography.titleSmall),
+        bodyLarge = persianStyle(baseTypography.bodyLarge),
+        bodyMedium = persianStyle(baseTypography.bodyMedium),
+        bodySmall = persianStyle(baseTypography.bodySmall),
+        labelLarge = persianStyle(baseTypography.labelLarge),
+        labelMedium = persianStyle(baseTypography.labelMedium),
+        labelSmall = persianStyle(baseTypography.labelSmall)
+    ) else baseTypography
+    MaterialTheme(colorScheme = scheme, typography = appTypography) {
         CompositionLocalProvider(
             LocalLayoutDirection provides if (fa) LayoutDirection.Rtl else LayoutDirection.Ltr,
             LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default)
