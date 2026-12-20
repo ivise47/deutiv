@@ -1,12 +1,57 @@
 package com.ivdu.app
 
-internal data class Question(val en: String, val fa: String, val optionsEn: List<String>, val optionsFa: List<String>, val answer: Int, val whyEn: String, val whyFa: String)
-internal data class GrammarSection(val titleEn: String, val titleFa: String, val en: String, val fa: String, val examplesEn: List<String>, val examplesFa: List<String>, val headers: List<String> = emptyList(), val rows: List<List<String>> = emptyList())
+internal data class Question(val en: String, val fa: String, val optionsEn: List<String>, val optionsFa: List<String>, val answer: Int, val whyEn: String, val whyFa: String, val isReview: Boolean = false)
+internal data class GrammarTable(val titleEn: String, val titleFa: String, val headers: List<String>, val rows: List<List<String>>)
+internal data class GrammarSection(val titleEn: String, val titleFa: String, val en: String, val fa: String, val examplesEn: List<String>, val examplesFa: List<String>, val headers: List<String> = emptyList(), val rows: List<List<String>> = emptyList(), val extraTables: List<GrammarTable> = emptyList())
 internal data class Lesson(val number: Int, val titleEn: String, val titleFa: String, val sections: List<GrammarSection>, val questions: List<Question>) {
     val topicsEn get() = sections.map { it.titleEn }
     val topicsFa get() = sections.map { it.titleFa }
 }
-private fun sec(te:String,tf:String,en:String,fa:String,ee:List<String>,ff:List<String>,h:List<String> = emptyList(),r:List<List<String>> = emptyList()) = GrammarSection(te,tf,en,fa,ee,ff,h,r)
+private fun sectionTables(te: String, tf: String): List<GrammarTable> {
+    val key = te.lowercase()
+    val forms = when {
+        "dative" in key || "wem" in key -> listOf(
+            GrammarTable("Dative forms","شکل‌های داتیو", listOf("Gender / person","Article / pronoun","Example"), listOf(listOf("Masculine","dem / ihm","mit dem Mann"),listOf("Feminine","der / ihr","mit der Frau"),listOf("Neuter","dem / ihm","mit dem Kind"),listOf("Plural","den + -n / ihnen","mit den Kindern"))),
+            GrammarTable("Case question","پرسش تشخیصی حالت",listOf("Question","What it identifies","Example"),listOf(listOf("Wem?","Recipient / person","Ich helfe dem Mann."),listOf("Wen?","Accusative person","Ich sehe den Mann."),listOf("Was?","Accusative thing","Ich kaufe das Buch.")))
+        )
+        "akkusativ" in key || "accusative" in key || "preposition" in key || "wo?" in key || "wohin" in key || "an, in, auf" in key -> listOf(
+            GrammarTable("Case selection","انتخاب حالت دستوری",listOf("Use","Question","Example"),listOf(listOf("Location","Wo? + Dativ","Das Buch liegt auf dem Tisch."),listOf("Destination","Wohin? + Akkusativ","Ich lege das Buch auf den Tisch."),listOf("Fixed preposition","Learn the governed case","Ich warte auf den Bus."))),
+            GrammarTable("Article contrast","مقایسهٔ آرتیکل‌ها",listOf("Gender","Dativ","Akkusativ"),listOf(listOf("Masculine","dem","den"),listOf("Neuter","dem","das"),listOf("Feminine","der","die"),listOf("Plural","den (+n)","die")))
+        )
+        "präteritum" in key || "perfekt" in key || "passive" in key || "konjunktiv" in key || "modal" in key -> listOf(
+            GrammarTable("Verb form pattern","الگوی ساخت فعل",listOf("Person","Form / auxiliary","Example"),listOf(listOf("ich","ich-Form","Ich konnte kommen."),listOf("du","du-Form","Du konntest kommen."),listOf("er/sie/es","er/sie/es-Form","Sie musste lernen."),listOf("wir/sie/Sie","plural form","Wir wollten gehen."))),
+            GrammarTable("Sentence position","جایگاه اجزای جمله",listOf("Element","Position","Example"),listOf(listOf("Conjugated verb","Position 2","Heute konnte ich lernen."),listOf("Infinitive / participle","Clause end","Ich habe viel gelernt."),listOf("Subordinate verb","Final position","..., weil ich lernen musste.")))
+        )
+        "adjective" in key || "comparative" in key || "superlative" in key -> listOf(
+            GrammarTable("Adjective ending check","راهنمای انتخاب پسوند صفت",listOf("Context","Masculine","Feminine / neuter / plural"),listOf(listOf("After ein, Nom.","-er","-e / -es"),listOf("After ein, Akk.","-en / -es","-e"),listOf("After ein, Dat.","-en","-en"),listOf("After der/die/das","weak endings","usually -e / -en"))),
+            GrammarTable("Comparison","ساخت مقایسه",listOf("Degree","Pattern","Example"),listOf(listOf("Positive","Adjective","schnell"),listOf("Comparative","-er (+ als)","schneller als"),listOf("Equality","so ... wie","so schnell wie"),listOf("Superlative","am ... -sten","am schnellsten")))
+        )
+        "frage" in key || "ob" in key || "dass" in key || "wenn" in key || "weil" in key || "deshalb" in key -> listOf(
+            GrammarTable("Clause structure","ساختار جمله",listOf("Clause type","Verb position","Example"),listOf(listOf("Main clause","Position 2","Ich bleibe heute hier."),listOf("Subordinate clause","At the end","..., weil ich krank bin."),listOf("Subordinate first","Main verb immediately after comma","Weil ich Zeit habe, komme ich."))),
+            GrammarTable("Connector meaning","معنای پیونددهنده‌ها",listOf("Connector","Function","Word order"),listOf(listOf("weil","Reason","Verb at end"),listOf("dass","Content / statement","Verb at end"),listOf("wenn","Condition / when","Verb at end"),listOf("deshalb","Consequence","Verb position 2")))
+        )
+        else -> listOf(
+            GrammarTable("Core forms","ساختارهای اصلی",listOf("Form","Use","Example"),listOf(listOf("Infinitive","Dictionary form","lernen"),listOf("Conjugated form","Finite verb","ich lerne"),listOf("Sentence pattern","Verb position 2","Heute lerne ich."))),
+            GrammarTable("Quick comparison","مقایسهٔ کاربردها",listOf("Situation","Structure","Example"),listOf(listOf("Statement","Subject + verb + ...","Ich lerne Deutsch."),listOf("Question","Verb + subject + ...","Lernst du Deutsch?"),listOf("Time first","Time + verb + subject","Heute lerne ich Deutsch.")))
+        )
+    }
+    return forms
+}
+private fun sectionExamples(te: String): Pair<List<String>, List<String>> {
+    val key = te.lowercase()
+    return when {
+        "reflexive" in key -> listOf("Ich interessiere mich für Musik. — I am interested in music.","Wir treffen uns um acht Uhr. — We are meeting at eight.","Er erinnert sich an den Urlaub. — He remembers the holiday.") to listOf("Ich interessiere mich für Musik. — به موسیقی علاقه دارم.","Wir treffen uns um acht Uhr. — ساعت هشت همدیگر را می‌بینیم.","Er erinnert sich an den Urlaub. — او تعطیلات را به یاد می‌آورد.")
+        "preposition" in key || "wo?" in key || "wohin" in key || "an, in, auf" in key -> listOf("Das Bild hängt an der Wand. — The picture is hanging on the wall.","Ich hänge das Bild an die Wand. — I hang the picture on the wall.","Wir warten auf den Zug. — We are waiting for the train.") to listOf("Das Bild hängt an der Wand. — تصویر به دیوار آویزان است.","Ich hänge das Bild an die Wand. — تصویر را به دیوار آویزان می‌کنم.","Wir warten auf den Zug. — منتظر قطار هستیم.")
+        "adjective" in key || "comparative" in key || "superlative" in key -> listOf("Das ist ein interessanter Film. — That is an interesting film.","Ich nehme den kleinen Koffer. — I will take the small suitcase.","Heute ist es wärmer als gestern. — Today it is warmer than yesterday.") to listOf("Das ist ein interessanter Film. — این یک فیلم جالب است.","Ich nehme den kleinen Koffer. — چمدان کوچک را برمی‌دارم.","Heute ist es wärmer als gestern. — امروز از دیروز گرم‌تر است.")
+        "präteritum" in key || "modal" in key -> listOf("Früher musste ich früh aufstehen. — I used to have to get up early.","Wir konnten nicht kommen. — We could not come.","Sie wollte Ärztin werden. — She wanted to become a doctor.") to listOf("Früher musste ich früh aufstehen. — قبلاً مجبور بودم زود بیدار شوم.","Wir konnten nicht kommen. — نتوانستیم بیاییم.","Sie wollte Ärztin werden. — او می‌خواست پزشک شود.")
+        "indirect" in key || "frage" in key || "ob" in key -> listOf("Weißt du, wo der Bahnhof ist? — Do you know where the station is?","Ich frage mich, ob er heute kommt. — I wonder whether he is coming today.","Können Sie sagen, wann der Zug fährt? — Can you say when the train leaves?") to listOf("Weißt du, wo der Bahnhof ist? — می‌دانی ایستگاه کجاست؟","Ich frage mich, ob er heute kommt. — با خودم فکر می‌کنم آیا امروز می‌آید.","Können Sie sagen, wann der Zug fährt? — می‌توانید بگویید قطار چه زمانی حرکت می‌کند؟")
+        else -> listOf("Heute lerne ich eine neue Grammatikregel. — Today I am learning a new grammar rule.","Am Wochenende besuchen wir unsere Freunde. — We are visiting our friends at the weekend.","Kannst du mir das bitte erklären? — Can you explain that to me, please?") to listOf("Heute lerne ich eine neue Grammatikregel. — امروز یک قاعدهٔ گرامری جدید یاد می‌گیرم.","Am Wochenende besuchen wir unsere Freunde. — آخر هفته به دیدن دوستانمان می‌رویم.","Kannst du mir das bitte erklären? — می‌توانی لطفاً آن را برایم توضیح بدهی؟")
+    }
+}
+private fun sec(te:String,tf:String,en:String,fa:String,ee:List<String>,ff:List<String>,h:List<String> = emptyList(),r:List<List<String>> = emptyList()): GrammarSection {
+    val (moreEn, moreFa) = sectionExamples(te)
+    return GrammarSection(te,tf,en,fa,ee + moreEn,ff + moreFa,h,r,sectionTables(te,tf))
+}
 private fun q(en:String,fa:String,opts:List<String>,fopts:List<String>,a:Int,why:String,fwhy:String)=Question(en,fa,opts,fopts,a,why,fwhy)
 
 
@@ -63,7 +108,15 @@ private fun quizOptionFa(value:String):String = when(value) {
 }
 private fun qa(en:String,fa:String,opts:List<String>,a:Int,why:String,fwhy:String)=q(en,fa,opts,opts.map(::quizOptionFa),a,why,fwhy)
 
-internal val courseLessons = listOf(
+private fun withCumulativeReview(source: List<Lesson>): List<Lesson> = source.mapIndexed { index, lesson ->
+    if (index == 0) lesson else {
+        val prior = source.take(index).flatMap { it.questions }
+        val picks = (0 until 8).map { slot -> prior[(slot * prior.size / 8).coerceAtMost(prior.lastIndex)].copy(isReview = true) }
+        lesson.copy(questions = lesson.questions + picks)
+    }
+}
+
+internal val courseLessons = withCumulativeReview(listOf(
 Lesson(1,"Starten wir!","شروع کنیم!",listOf(
 sec("Dative pronouns and dative verbs","ضمیرهای داتیو و فعل‌های داتیوساز",
 """German uses the dative case for the person who receives, experiences, or is affected by something in many common constructions. The question is WEM? (to whom?/for whom?). Several frequent verbs govern the dative even when English uses a direct object: helfen (help), danken (thank), gefallen (please/appeal to), gehören (belong to), and passen (fit/suit). Learn the verb together with its case; do not translate word for word from English.
@@ -685,6 +738,8 @@ qa("Choose the correct wo(r)- form for über.","شکل درست wo(r)- برای 
 qa("Choose the correct response: Worauf freust du dich?","پاسخ درست را انتخاب کن: Worauf freust du dich?",listOf("Darauf freue ich mich.","Daran freue ich mich.","Dafür freue ich mich.","Worauf freue ich mich."),0,"The answer referring to the holiday/thing is darauf.","برای اشاره به آن چیز از darauf استفاده می‌شود."),
 qa("Choose the correct dative plural location phrase.","عبارت مکانی داتیو جمع را انتخاب کن.",listOf("in die Bergen","in den Bergen","in dem Berge","in der Bergen"),1,"Dative plural uses den Bergen.","داتیو جمع به شکل in den Bergen می‌آید.")
     )),
+)
+
 )
 
 // Quiz banks are localized for Persian and English and sized per lesson difficulty.
