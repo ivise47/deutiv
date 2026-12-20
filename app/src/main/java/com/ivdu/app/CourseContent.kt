@@ -778,7 +778,7 @@ qa("Which verb normally describes a stationary position?","کدام فعل مع�
 qa("Complete: Die Lampe steht neben ___ Sofa.","کامل کن: Die Lampe steht neben ___ Sofa.",listOf("das","dem","den","der"),1,"Sofa is neuter; location requires dative dem.","Sofa خنثی است و مکان داتیو dem می‌گیرد."),
 qa("Complete: Ich stelle die Lampe neben ___ Sofa.","کامل کن: Ich stelle die Lampe neben ___ Sofa.",listOf("dem","das","der","den"),1,"Destination with neben requires accusative das.","مقصد با neben آکوزاتیو das می‌گیرد."),
 qa("Which contraction is correct? in + das","کدام کوتاه‌شده درست است؟ in + das",listOf("im","ins","am","ans"),1,"In + das contracts to ins.","in + das به ins تبدیل می‌شود."),
-qa("Choose the dative plural phrase.","عبارت داتیو جمع را انتخاب کن.",listOf("zwischen die Stühle","zwischen den Stühlen","zwischen der Stühle","zwischen dem Stühlen"),1,"Dative plural uses den and usually adds -n to the noun.","داتیو جمع den می‌گیرد و معمولاً به اسم n اضافه می‌شود."),
+qa("Choose the correct genitive plural phrase.","گروه اسمی درست در حالت گنیتیو جمع را انتخاب کن.",listOf("die Namen der Kollegen","die Namen den Kollegen","die Namen des Kollegen","die Namen dem Kollegen"),0,"The genitive plural article is der.","آرتیکل گنیتیو جمع der است."),
 qa("Choose the accusative feminine form of euer with Katze.","شکل آکوزاتیو مؤنث euer همراه Katze کدام است؟",listOf("euer Katze","eure Katze","euren Katze","eurem Katze"),1,"Feminine accusative is eure Katze.","آکوزاتیو مؤنث eure Katze است."),
 qa("Complete: Das Bild hängt an ___ Wand.","کامل کن: Das Bild hängt an ___ Wand.",listOf("die","der","den","dem"),1,"The picture's location is dative feminine: an der Wand.","محل قرارگیری تصویر داتیو مؤنث است: an der Wand."),
 qa("Choose the destination sentence.","جملهٔ مقصد را انتخاب کن.",listOf("Ich laufe im Park.","Ich bin in den Park.","Ich laufe in den Park.","Ich laufe in dem Park."),2,"In den Park indicates movement to a destination.","in den Park حرکت به‌سوی مقصد را نشان می‌دهد."),
@@ -972,7 +972,7 @@ qa("Choose the correct adjective ending: ein schön___ Tag.","پسوند صفت 
 qa("Complete: ein schön___ Land.","کامل کن: ein schön___ Land.",listOf("-e","-er","-es","-en"),2,"Neuter nominative after ein takes -es.","خنثی نومیناتیو پس از ein پسوند es می‌گیرد."),
 qa("Complete: eine schön___ Frau.","کامل کن: eine schön___ Frau.",listOf("-e","-er","-es","-en"),0,"Feminine nominative takes -e.","مؤنث نومیناتیو پسوند e می‌گیرد."),
 qa("Which form is the superlative of jung?","حالت عالی jung کدام است؟",listOf("jünger","am jüngsten","am jungsten","am jüngerer"),1,"The superlative is am jüngsten.","حالت عالی am jüngsten است."),
-qa("Choose the correct Präteritum contrast.","تفاوت درست را انتخاب کن.",listOf("war = wish; wäre = past","war = past; wäre = wish","both mean past","both are present"),1,"War is past; wäre is Konjunktiv II.","war گذشته و wäre حالت Konjunktiv II است."),
+qa("Choose the correct time phrase for 'from Monday to Friday'.","عبارت زمانی درست برای «از دوشنبه تا جمعه» را انتخاب کن.",listOf("von Montag bis Freitag","bis Montag von Freitag","von Montag zu Freitag","seit Montag für Freitag"),0,"The pattern is von ... bis ... .","الگوی درست von ... bis ... است."),
 qa("Choose the correct plural adjective phrase.","عبارت صفتی جمع درست را انتخاب کن.",listOf("schöner Menschen","schöne Menschen","schönen Menschen","schönes Menschen"),1,"Plural nominative without an indefinite article takes -e.","جمع نومیناتیو بدون آرتیکل نامعین پسوند e می‌گیرد.")
 )),
 Lesson(9,"Freie Zeit","اوقات فراغت",listOf(
