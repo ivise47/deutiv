@@ -27,7 +27,7 @@ private fun sectionTables(te: String, tf: String): List<GrammarTable> {
             t("weil subordinate-clause frame","قالب جملهٔ وابسته با weil",listOf("Part","Position","Example"),listOf("weil","starts subordinate clause","..., weil"),listOf("Subject","after weil","..., weil ich"),listOf("Finite verb","at the end","..., weil ich müde bin.")),
             t("Main clause vs weil-clause","مقایسهٔ جملهٔ اصلی و وابسته",listOf("Clause","Verb position","Example"),listOf("Main clause","position 2","Ich bleibe heute hier."),listOf("weil-clause","final","..., weil ich krank bin."),listOf("Subordinate first","comma + inversion","Weil ich Zeit habe, komme ich."))
         )
-        "demonstrative" in k -> listOf(
+        "demonstrative" in k || "dieser" in k -> listOf(
             t("dieser declension","صرف dieser",listOf("Case","Masculine","Neuter","Feminine","Plural"),listOf("Nominative","dieser","dieses","diese","diese"),listOf("Accusative","diesen","dieses","diese","diese"),listOf("Dative","diesem","diesem","dieser","diesen")),
             t("Demonstrative use","کاربرد ضمیر اشاره",listOf("German","Meaning","Example"),listOf("dieser","this (masculine)","Dieser Mann ist nett."),listOf("diese","this (feminine) / these","Diese Tasche ist neu."),listOf("dieses","this (neuter)","Dieses Buch ist gut."))
         )
@@ -55,7 +55,7 @@ private fun sectionTables(te: String, tf: String): List<GrammarTable> {
             t("Adjective opposites","متضاد صفت‌ها",listOf("Adjective","Opposite","Meaning"),listOf("freundlich","unfreundlich","دوستانه / غیردوستانه"),listOf("sympathisch","unsympathisch","دلنشین / ناخوشایند"),listOf("glücklich","unglücklich","خوشحال / ناراحت"),listOf("geduldig","ungeduldig","صبور / بی‌حوصله"),listOf("gesund","krank","سالم / بیمار")),
             t("Adjective position","جایگاه صفت",listOf("Use","Pattern","Example"),listOf("After sein","sein + adjective","Er ist freundlich."),listOf("After aussehen","aussehen + adjective","Sie sieht müde aus."),listOf("Before noun","adjective ending required","ein freundlicher Mann"))
         )
-        "two-way prepositions" in k -> listOf(
+        "two-way prepositions" in k || "an, in, auf" in k -> listOf(
             t("Wo or Wohin?","تفاوت مکان و مقصد",listOf("Question","Case","Example"),listOf("Wo? (where?)","Dative","Das Buch liegt auf dem Tisch."),listOf("Wohin? (where to?)","Accusative","Ich lege das Buch auf den Tisch.")),
             t("Two-way prepositions","حروف اضافهٔ دوحالته",listOf("Preposition","Dative: location","Accusative: destination"),listOf("an","an der Wand","an die Wand"),listOf("auf","auf dem Tisch","auf den Tisch"),listOf("in","im Zimmer","ins Zimmer"),listOf("unter","unter dem Bett","unter das Bett"),listOf("neben","neben dem Sofa","neben das Sofa"),listOf("vor","vor dem Haus","vor das Haus"))
         )
@@ -160,14 +160,20 @@ private fun sectionTables(te: String, tf: String): List<GrammarTable> {
 private fun sectionExamples(te: String): Pair<List<String>, List<String>> {
     val k = te.lowercase()
     val pairs = when {
+        "nationalities" in k -> listOf("Ich spreche Deutsch und lerne auch Italienisch.","Er ist Deutscher, aber seine Frau ist Italienerin.","Du siehst heute sehr müde aus.")
+        "irregular verbs in the präteritum" in k -> listOf("Gestern kam mein Bruder spät nach Hause.","Sie dachte lange über die Frage nach.","Wir sprachen nach dem Unterricht miteinander.")
+        "regular verbs in the präteritum" in k -> listOf("Ich sagte ihm die Wahrheit.","Wir arbeiteten gestern bis sechs Uhr.","Sie wartete eine Stunde auf den Bus.")
+        "opposites of adjectives" in k -> listOf("Mein Nachbar ist freundlich, aber sein Bruder ist unfreundlich.","Die Aufgabe ist einfach, nicht schwierig.","Nach dem Urlaub fühle ich mich glücklich.")
+        "aus, von and bis zu" in k -> listOf("Ich komme gerade aus der Schule.","Sie kommt vom Training zurück.","Wir gehen bis zur Kreuzung.")
         "dative pronouns" in k -> listOf("Kannst du mir bitte helfen?","Ich danke Ihnen für die Nachricht.","Der rote Mantel gefällt meiner Schwester.")
         "perfekt" in k -> listOf("Ich habe gestern lange gearbeitet.","Wir sind um sieben Uhr angekommen.","Sie hat ihre Freundin angerufen.")
         "separable verbs" in k -> listOf("Der Unterricht fängt um neun Uhr an.","Ich kaufe am Samstag ein.","Er steht jeden Morgen früh auf.")
         "weil" in k -> listOf("Ich bleibe zu Hause, weil ich krank bin.","Weil der Bus spät kommt, nehme ich ein Taxi.","Sie lernt viel, weil sie die Prüfung bestehen möchte.")
         "demonstrative" in k -> listOf("Dieses Kleid ist sehr schön.","Ich nehme diesen Zug.","Mit dieser Tasche fahre ich zur Arbeit.")
         "welcher" in k -> listOf("Welchen Film möchtest du sehen?","Welche Schuhe passen dir?","Welches Restaurant ist geöffnet?")
-        "comparative" in k || "opposites" in k -> listOf("Mein Bruder ist älter als ich.","Heute ist es genauso warm wie gestern.","Das ist die interessanteste Ausstellung.")
-        "präteritum" in k || "modal verbs" in k -> listOf("Früher wohnte ich in Berlin.","Wir mussten lange warten.","Sie konnte sehr gut Klavier spielen.")
+        "comparative" in k -> listOf("Mein Bruder ist älter als ich.","Heute ist es genauso warm wie gestern.","Das ist die interessanteste Ausstellung.")
+        "modal verbs" in k -> listOf("Wir mussten lange warten.","Sie konnte sehr gut Klavier spielen.","Er durfte heute früher gehen.")
+        "präteritum" in k -> listOf("Früher wohnte ich in Berlin.","Wir spielten gestern Karten.","Sie arbeitete bis spät am Abend.")
         "should" in k || "sollte" in k -> listOf("Du solltest mehr Wasser trinken.","Ihr solltet pünktlich sein.","Sie sollten einen Termin vereinbaren.")
         "two-way prepositions" in k || "position and placement" in k || "an, in, auf" in k -> listOf("Die Lampe steht neben dem Sofa.","Ich stelle die Lampe neben das Sofa.","Die Kinder spielen im Garten.")
         "possessive determiner euer" in k || "possessive forms" in k -> listOf("Ist das euer Auto?","Ich besuche eure Eltern.","Wir fahren mit eurem Wagen.")
