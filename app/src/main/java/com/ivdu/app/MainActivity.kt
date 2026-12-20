@@ -5,6 +5,7 @@ import android.app.Activity
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +21,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
@@ -240,6 +243,51 @@ private fun grammarCell(value: String, fa: Boolean): String {
         else -> value
     }
 }
+@Composable
+private fun PrepositionVisual(fa: Boolean) {
+    val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.secondary
+    val outline = MaterialTheme.colorScheme.outlineVariant
+    Card(
+        Modifier.fillMaxWidth().padding(top = 12.dp),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(if (fa) "نمایش تصویری مکان و مقصد" else "Location and destination", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                listOf(false, true).forEach { moving ->
+                    Column(Modifier.weight(1f).background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp)).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Canvas(Modifier.fillMaxWidth().height(82.dp)) {
+                            val tableY = size.height * 0.66f
+                            val tableLeft = size.width * 0.16f
+                            val tableWidth = size.width * 0.68f
+                            drawRect(outline, Offset(tableLeft, tableY), Size(tableWidth, 5.dp.toPx()))
+                            drawRect(outline, Offset(tableLeft + 8.dp.toPx(), tableY + 5.dp.toPx()), Size(5.dp.toPx(), size.height * 0.25f))
+                            drawRect(outline, Offset(tableLeft + tableWidth - 13.dp.toPx(), tableY + 5.dp.toPx()), Size(5.dp.toPx(), size.height * 0.25f))
+                            val objectSize = 22.dp.toPx()
+                            val objectX = size.width / 2f - objectSize / 2f
+                            val objectY = if (moving) size.height * 0.12f else tableY - objectSize
+                            drawRect(primary, Offset(objectX, objectY), Size(objectSize, objectSize), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx()))
+                            if (moving) {
+                                val x = size.width / 2f
+                                val startY = objectY + objectSize + 2.dp.toPx()
+                                val endY = tableY - 5.dp.toPx()
+                                drawLine(secondary, Offset(x, startY), Offset(x, endY), strokeWidth = 3.dp.toPx())
+                                drawLine(secondary, Offset(x, endY), Offset(x - 5.dp.toPx(), endY - 6.dp.toPx()), strokeWidth = 3.dp.toPx())
+                                drawLine(secondary, Offset(x, endY), Offset(x + 5.dp.toPx(), endY - 6.dp.toPx()), strokeWidth = 3.dp.toPx())
+                            }
+                        }
+                        Text(if (moving) { if (fa) "به کجا؟" else "Where to?" } else { if (fa) "کجا؟" else "Where?" }, fontWeight = FontWeight.Bold)
+                        Text(if (moving) "Wohin? · Akkusativ" else "Wo? · Dativ", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(if (moving) "Ich lege es auf den Tisch." else "Es liegt auf dem Tisch.", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                    }
+                }
+            }
+        }
+    }
+}
 @Composable private fun LessonScreen(lesson: Lesson, fa: Boolean, back: () -> Unit, quiz: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Header(if (fa) "درس ${lesson.number}" else "Lesson ${lesson.number}", back)
@@ -255,6 +303,9 @@ private fun grammarCell(value: String, fa: Boolean): String {
             HorizontalDivider(Modifier.padding(vertical = 17.dp))
             Text(if (fa) section.titleFa else section.titleEn, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             LessonParagraph(if (fa) section.fa else section.en, fa, Modifier.padding(top = 10.dp))
+            if (section.titleEn.contains("two-way prepositions", ignoreCase = true) || section.titleEn.contains("position and placement", ignoreCase = true)) {
+                PrepositionVisual(fa)
+            }
             if (section.headers.isNotEmpty()) {
                 Card(Modifier.fillMaxWidth().padding(top = 12.dp), shape = RoundedCornerShape(13.dp)) {
                     Column(Modifier.padding(8.dp)) {
