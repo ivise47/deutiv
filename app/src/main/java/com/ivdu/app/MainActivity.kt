@@ -112,6 +112,7 @@ private val courseLessons = (1..12).map { n ->
 @Composable
 private fun IvduApp() {
     var dark by remember { mutableStateOf(false) }
+    var language by remember { mutableStateOf("en") }
     var page by remember { mutableStateOf("home") }
     var lessonNo by remember { mutableIntStateOf(1) }
     val scheme = if (dark) darkColorScheme(primary = Color(0xFF9BC7FF), background = Color(0xFF10151D), surface = Color(0xFF19212C)) else lightColorScheme(primary = Color(0xFF245A9B), background = Color(0xFFF5F7FB), surface = Color.White)
@@ -119,8 +120,8 @@ private fun IvduApp() {
         Scaffold(
             bottomBar = {
                 NavigationBar {
-                    NavigationBarItem(page != "settings", { page = "home" }, icon = { Icon(Icons.Default.Book, null) }, label = { Text("Grammar") })
-                    NavigationBarItem(page == "settings", { page = "settings" }, icon = { Icon(Icons.Default.Settings, null) }, label = { Text("Settings") })
+                    NavigationBarItem(page != "settings", { page = "home" }, icon = { Icon(Icons.Default.Book, null) }, label = { Text(if (language == "fa") "گرامر" else "Grammar") })
+                    NavigationBarItem(page == "settings", { page = "settings" }, icon = { Icon(Icons.Default.Settings, null) }, label = { Text(if (language == "fa") "تنظیمات" else "Settings") })
                 }
             }
         ) { inset ->
@@ -130,7 +131,7 @@ private fun IvduApp() {
                     "lessons" -> LessonsScreen({ page = "levels" }, { lessonNo = it; page = "lesson" })
                     "lesson" -> LessonScreen(courseLessons[lessonNo - 1], { page = "lessons" }, { page = "quiz" })
                     "quiz" -> QuizScreen(courseLessons[lessonNo - 1], { page = "lesson" })
-                    "settings" -> SettingsScreen(dark, { dark = it })
+                    "settings" -> SettingsScreen(dark, { dark = it }, language, { language = it })
                     else -> HomeScreen { page = "levels" }
                 }
             }
@@ -148,7 +149,7 @@ private fun IvduApp() {
 @Composable private fun HomeScreen(open: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Spacer(Modifier.height(24.dp))
-        Text("ivdu", fontSize = 44.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+        Text("Deutiv", fontSize = 44.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
         Text("German grammar, made clear.", style = MaterialTheme.typography.titleMedium)
         Card(Modifier.fillMaxWidth().clickable { open() }, shape = RoundedCornerShape(26.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -303,29 +304,41 @@ private fun IvduApp() {
     }
 }
 
-@Composable private fun SettingsScreen(dark: Boolean, setDark: (Boolean) -> Unit) {
+@Composable private fun SettingsScreen(dark: Boolean, setDark: (Boolean) -> Unit, language: String, setLanguage: (String) -> Unit) {
+    val fa = language == "fa"
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-        Header("Settings")
-        Text("Appearance", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Header(if (fa) "تنظیمات" else "Settings")
+        Text(if (fa) "زبان برنامه" else "App language", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Card(Modifier.fillMaxWidth().padding(top = 10.dp), shape = RoundedCornerShape(18.dp)) {
             Column(Modifier.padding(16.dp)) {
-                Text("Choose app theme", fontWeight = FontWeight.SemiBold)
+                Text(if (fa) "زبان موردنظر را انتخاب کن" else "Choose your preferred language", fontWeight = FontWeight.SemiBold)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 12.dp)) {
-                    FilterChip(!dark, { setDark(false) }, label = { Text("Light") }, leadingIcon = { Icon(Icons.Default.LightMode, null) })
-                    FilterChip(dark, { setDark(true) }, label = { Text("Dark") }, leadingIcon = { Icon(Icons.Default.DarkMode, null) })
+                    FilterChip(language == "fa", { setLanguage("fa") }, label = { Text("فارسی") })
+                    FilterChip(language == "en", { setLanguage("en") }, label = { Text("English") })
+                }
+                Text(if (fa) "زبان انتخاب‌شده برای رابط برنامه اعمال می‌شود." else "Your selection is applied to the app interface.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Text(if (fa) "نمایش" else "Appearance", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 22.dp))
+        Card(Modifier.fillMaxWidth().padding(top = 10.dp), shape = RoundedCornerShape(18.dp)) {
+            Column(Modifier.padding(16.dp)) {
+                Text(if (fa) "پوستهٔ برنامه" else "Choose app theme", fontWeight = FontWeight.SemiBold)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 12.dp)) {
+                    FilterChip(!dark, { setDark(false) }, label = { Text(if (fa) "روشن" else "Light") }, leadingIcon = { Icon(Icons.Default.LightMode, null) })
+                    FilterChip(dark, { setDark(true) }, label = { Text(if (fa) "تیره" else "Dark") }, leadingIcon = { Icon(Icons.Default.DarkMode, null) })
                 }
             }
         }
-        Text("About", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 24.dp))
+        Text(if (fa) "دربارهٔ برنامه" else "About", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 24.dp))
         Card(Modifier.fillMaxWidth().padding(top = 10.dp), shape = RoundedCornerShape(18.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
-                AboutRow("App name", "ivdu")
-                AboutRow("Version", "1.0.0")
-                AboutRow("Developer", "Mehdi Rahimi")
+                AboutRow(if (fa) "نام برنامه" else "App name", "Deutiv")
+                AboutRow(if (fa) "نسخه" else "Version", "1.0.0")
+                AboutRow(if (fa) "سازنده" else "Developer", "Mehdi Rahimi")
                 AboutRow("GitHub", "github.com/ivise47/deutiv")
             }
         }
-        Text("Offline-first. No account or internet connection is required.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 18.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if (fa) "قابل استفاده به‌صورت آفلاین؛ بدون نیاز به حساب کاربری یا اینترنت." else "Offline-first. No account or internet connection is required.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 18.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 @Composable private fun AboutRow(label: String, value: String) {
