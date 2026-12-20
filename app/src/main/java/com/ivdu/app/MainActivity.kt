@@ -489,13 +489,13 @@ private fun PrepositionVisual(fa: Boolean) {
                 section.examplesEn.mapIndexed { exampleIndex, englishLine ->
                     val german = englishLine.substringBefore(" — ").ifBlank { englishLine }
                     val translation = section.examplesFa.getOrNull(exampleIndex).orEmpty()
-                    if (translation.isBlank()) german else "$" + "german\\n" + "$" + "translation"
+                    if (translation.isBlank()) german else german + "\n" + translation
                 }
             } else section.examplesEn
             val addedExamples = additionalExamples(section.titleEn).map { pair ->
                 if (fa) {
                     val german = pair.first.substringBefore(" — ").ifBlank { pair.first }
-                    "$" + "german\\n" + "$" + "{" + "pair.second}"
+                    german + "\n" + pair.second
                 } else pair.first
             }
             val examples = baseExamples + addedExamples
