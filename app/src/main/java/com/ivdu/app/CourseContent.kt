@@ -657,6 +657,7 @@ Do not confuse für with seit. Für describes a planned or bounded duration (Wir
 für را با seit اشتباه نکن. für مدت برنامه‌ریزی‌شده یا محدود را بیان می‌کند (Wir fahren für zwei Wochen in Urlaub)؛ seit بازه‌ای را نشان می‌دهد که در گذشته آغاز شده و هنوز ادامه دارد (Ich wohne seit zwei Jahren hier).""",
 listOf("Ich bleibe für ein Wochenende. — I am staying for a weekend.","Wir fahren für zwei Wochen. — We are going away for two weeks.","Sie bleibt für eine Nacht. — She is staying for one night."),
 listOf("Ich bleibe für ein Wochenende. — یک آخر هفته می‌مانم.","Wir fahren für zwei Wochen. — برای دو هفته سفر می‌کنیم.","Sie bleibt für eine Nacht. — او یک شب می‌ماند.")),
+),
 listOf(q("Choose the destination: to the sea.","مقصد «به دریا» را انتخاب کن.",listOf("am Meer","ans Meer","im Meer","auf dem Meer"),listOf("am Meer","ans Meer","im Meer","auf dem Meer"),1,"Destination asks WOHIN? and uses accusative: ans Meer.","مقصد پاسخ WOHIN? است و آکوزاتیو می‌گیرد: ans Meer."),
 q("Which contraction means von + dem?","کدام کوتاه‌شدهٔ von + dem است؟",listOf("zum","zur","vom","am"),listOf("zum","zur","vom","am"),2,"Von + dem contracts to vom.","von + dem به vom تبدیل می‌شود."),
 q("Träumen takes which preposition and case?","träumen کدام حرف اضافه و حالت را می‌گیرد؟",listOf("auf + accusative","von + dative","für + accusative","über + genitive"),listOf("auf + آکوزاتیو","von + داتیو","für + آکوزاتیو","über + گنیتیو"),1,"The fixed combination is träumen von + dative.","ترکیب ثابت träumen von + داتیو است."),
