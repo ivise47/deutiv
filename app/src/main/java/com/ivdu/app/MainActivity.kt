@@ -245,6 +245,58 @@ private fun grammarFrame(title: String): GrammarFrame? {
     }
 }
 
+private fun additionalExamples(title: String): List<Pair<String, String>> = when (title) {
+    "Dative pronouns and dative verbs" -> listOf("Kannst du mir bitte helfen? — Can you help me, please?" to "می‌توانی لطفاً به من کمک کنی؟", "Die Tasche gehört meiner Schwester. — The bag belongs to my sister." to "کیف متعلق به خواهرم است.")
+    "Perfekt: haben or sein?" -> listOf("Ich habe heute lange gearbeitet. — I worked for a long time today." to "امروز مدت زیادی کار کردم.", "Meine Eltern sind spät angekommen. — My parents arrived late." to "والدینم دیر رسیدند.")
+    "Separable verbs and seit + dative" -> listOf("Der Zug fährt um acht Uhr ab. — The train departs at eight." to "قطار ساعت هشت حرکت می‌کند.", "Sie lebt seit fünf Monaten in Hamburg. — She has lived in Hamburg for five months." to "او پنج ماه است در هامبورگ زندگی می‌کند.")
+    "weil-clauses and verb-final word order" -> listOf("Ich nehme einen Schirm mit, weil es regnet. — I take an umbrella because it is raining." to "چتر برمی‌دارم، چون باران می‌بارد.", "Wir bleiben hier, weil der Bus noch nicht kommt. — We stay here because the bus is not coming yet." to "اینجا می‌مانیم، چون اتوبوس هنوز نمی‌آید.")
+    "Demonstrative articles: dieser / diese / dieses" -> listOf("Dieses Haus ist sehr alt. — This house is very old." to "این خانه خیلی قدیمی است.", "Diese Schuhe sind bequem. — These shoes are comfortable." to "این کفش‌ها راحت هستند.")
+    "welcher: asking which?" -> listOf("Welche Tasche gehört dir? — Which bag is yours?" to "کدام کیف مال توست؟", "Was für einen Film möchtest du sehen? — What kind of film would you like to watch?" to "دوست داری چه نوع فیلمی ببینی؟")
+    "Comparative and superlative" -> listOf("Mein Bruder ist jünger als ich. — My brother is younger than me." to "برادرم از من کوچک‌تر است.", "Heute ist der wärmste Tag der Woche. — Today is the warmest day of the week." to "امروز گرم‌ترین روز هفته است.")
+    "Nationalities and the verb aussehen" -> listOf("Er sieht wie ein Deutscher aus. — He looks like a German." to "او شبیه یک آلمانی به نظر می‌رسد.", "Sie sieht müde, aber freundlich aus. — She looks tired but friendly." to "او خسته اما مهربان به نظر می‌رسد.")
+    "Regular verbs in the Präteritum" -> listOf("Gestern lernte ich bis spät. — Yesterday I studied until late." to "دیروز تا دیروقت درس خواندم.", "Wir warteten eine Stunde. — We waited for an hour." to "یک ساعت منتظر ماندیم.")
+    "Irregular verbs in the Präteritum" -> listOf("Er nahm den Schlüssel und ging hinaus. — He took the key and went outside." to "او کلید را برداشت و بیرون رفت.", "Als Kind las ich jeden Abend. — As a child, I read every evening." to "در کودکی هر شب مطالعه می‌کردم.")
+    "Giving advice with sollte" -> listOf("Du solltest mehr Wasser trinken. — You should drink more water." to "بهتر است آب بیشتری بنوشی.", "Ihr solltet früher schlafen gehen. — You should go to bed earlier." to "بهتر است زودتر بخوابید.")
+    "Opposites of adjectives" -> listOf("Die Aufgabe ist einfach, nicht schwierig. — The task is easy, not difficult." to "این تمرین آسان است، نه دشوار.", "Der Raum sieht hell und sauber aus. — The room looks bright and clean." to "اتاق روشن و تمیز به نظر می‌رسد.")
+    "Two-way prepositions: WO? and WOHIN?" -> listOf("Die Katze schläft unter dem Tisch. — The cat is sleeping under the table." to "گربه زیر میز خوابیده است.", "Ich stelle die Vase neben das Fenster. — I put the vase next to the window." to "گلدان را کنار پنجره می‌گذارم.")
+    "Position and placement verbs" -> listOf("Das Bild hängt an der Wand. — The picture is hanging on the wall." to "تابلو به دیوار آویزان است.", "Sie setzt das Kind auf den Stuhl. — She seats the child on the chair." to "او کودک را روی صندلی می‌نشاند.")
+    "Possessive determiner euer" -> listOf("Ist das euer neues Auto? — Is that your new car?" to "آیا آن ماشین جدید شماست؟", "Ich spreche mit euren Eltern. — I am speaking with your parents." to "با والدین شما صحبت می‌کنم.")
+    "Indefinite pronouns: einer, eins, eine, welche" -> listOf("Hast du einen Stift? — Ja, ich habe einen. — Do you have a pen? Yes, I have one." to "خودکار داری؟ بله، یکی دارم.", "Brauchst du Gläser? — Ja, ich brauche welche. — Do you need glasses? Yes, I need some." to "لیوان لازم داری؟ بله، چندتا لازم دارم.")
+    "Konjunktiv II: hätte and könnte" -> listOf("Könntest du das Fenster öffnen? — Could you open the window?" to "ممکن است پنجره را باز کنی؟", "Ich hätte gern einen Kaffee. — I would like a coffee." to "یک قهوه میل دارم.")
+    "Reflexive verbs and pronouns" -> listOf("Wir treffen uns um sechs Uhr. — We meet at six." to "ساعت شش همدیگر را ملاقات می‌کنیم.", "Er interessiert sich für Geschichte. — He is interested in history." to "او به تاریخ علاقه‌مند است.")
+    "dieser and dative forms" -> listOf("Mit diesem Bus fahre ich zur Schule. — I go to school by this bus." to "با این اتوبوس به مدرسه می‌روم.", "Bei dieser Lehrerin lerne ich viel. — I learn a lot with this teacher." to "از این معلم چیزهای زیادی یاد می‌گیرم.")
+    "Time expressions: in + dative; während + genitive" -> listOf("In einer Woche beginnt der Kurs. — The course starts in a week." to "دوره یک هفتهٔ دیگر شروع می‌شود.", "Während des Essens sprechen wir nicht. — We do not talk during the meal." to "هنگام غذا خوردن صحبت نمی‌کنیم.")
+    "Verbs with prepositions; wo(r)- and da(r)-" -> listOf("Woran erinnerst du dich? — An den Urlaub. — What do you remember? The holiday." to "چه چیزی را به یاد می‌آوری؟ تعطیلات را.", "Ich warte darauf, dass du anrufst. — I am waiting for you to call." to "منتظرم که زنگ بزنی.")
+    "Word formation: verbs into nouns" -> listOf("Das Lesen macht mir Spaß. — Reading is fun for me." to "مطالعه برایم لذت‌بخش است.", "Sein Beruf ist Fahrer. — His profession is driver." to "شغل او رانندگی است.")
+    "ohne + accusative; mit + dative" -> listOf("Ich fahre mit meinem Bruder. — I am travelling with my brother." to "با برادرم سفر می‌کنم.", "Sie geht ohne ihren Regenschirm. — She goes without her umbrella." to "او بدون چترش می‌رود.")
+    "Modal verbs in the Präteritum" -> listOf("Als Kind durfte ich länger spielen. — As a child, I was allowed to play longer." to "در کودکی اجازه داشتم بیشتر بازی کنم.", "Wir mussten gestern viel lernen. — We had to study a lot yesterday." to "دیروز مجبور بودیم زیاد درس بخوانیم.")
+    "deshalb, wenn and dass" -> listOf("Ich bin krank, deshalb bleibe ich zu Hause. — I am ill, so I am staying home." to "بیمارم، بنابراین در خانه می‌مانم.", "Ich hoffe, dass du bald kommst. — I hope that you come soon." to "امیدوارم به‌زودی بیایی.")
+    "Time: bis and von ... bis" -> listOf("Die Bibliothek ist von neun bis sechs geöffnet. — The library is open from nine to six." to "کتابخانه از ساعت ۹ تا ۶ باز است.", "Warte bitte bis morgen. — Please wait until tomorrow." to "لطفاً تا فردا صبر کن.")
+    "Comparative and superlative review" -> listOf("Der Zug ist schneller als der Bus. — The train is faster than the bus." to "قطار از اتوبوس سریع‌تر است.", "Das ist die beste Lösung. — That is the best solution." to "این بهترین راه‌حل است.")
+    "Konjunktiv II of sein: wäre" -> listOf("Wenn ich frei wäre, würde ich mitkommen. — If I were free, I would come along." to "اگر آزاد بودم، همراه می‌آمدم.", "Es wäre schön, dich zu sehen. — It would be nice to see you." to "دیدنت خوب می‌شد.")
+    "Adjective endings in nominative after ein" -> listOf("Ein netter Nachbar hilft uns. — A kind neighbour helps us." to "یک همسایهٔ مهربان به ما کمک می‌کند.", "Ein kleines Kind spielt im Garten. — A small child is playing in the garden." to "یک کودک کوچک در باغ بازی می‌کند.")
+    "dann and main-clause word order" -> listOf("Zuerst essen wir, dann gehen wir spazieren. — First we eat, then we go for a walk." to "اول غذا می‌خوریم، بعد قدم می‌زنیم.", "Dann ruft meine Schwester an. — Then my sister calls." to "بعد خواهرم تماس می‌گیرد.")
+    "Adjective endings in accusative after ein" -> listOf("Ich kaufe einen roten Pullover. — I am buying a red sweater." to "یک پلیور قرمز می‌خرم.", "Sie sucht ein günstiges Hotel. — She is looking for an inexpensive hotel." to "او دنبال یک هتل ارزان است.")
+    "Adjective endings in dative after ein" -> listOf("Wir wohnen in einem alten Haus. — We live in an old house." to "در یک خانهٔ قدیمی زندگی می‌کنیم.", "Er fährt mit einer netten Kollegin. — He is travelling with a nice colleague." to "او با یک همکار مهربان سفر می‌کند.")
+    "Verbs with dative and accusative objects" -> listOf("Die Mutter gibt dem Kind einen Apfel. — The mother gives the child an apple." to "مادر به کودک یک سیب می‌دهد.", "Ich zeige meinem Freund die Fotos. — I show my friend the photos." to "عکس‌ها را به دوستم نشان می‌دهم.")
+    "aus + dative: material and origin" -> listOf("Der Tisch ist aus Holz. — The table is made of wood." to "میز از چوب ساخته شده است.", "Sie kommt gerade aus dem Büro. — She is just coming from the office." to "او همین الان از اداره می‌آید.")
+    "über + accusative: about a topic" -> listOf("Wir sprechen über den neuen Film. — We are talking about the new film." to "دربارهٔ فیلم جدید صحبت می‌کنیم.", "Er schreibt einen Artikel über die Umwelt. — He is writing an article about the environment." to "او مقاله‌ای دربارهٔ محیط زیست می‌نویسد.")
+    "Genitive possession and association" -> listOf("Das ist das Fahrrad meines Bruders. — That is my brother's bicycle." to "این دوچرخهٔ برادرم است.", "Die Farbe des Hauses ist weiß. — The colour of the house is white." to "رنگ خانه سفید است.")
+    "Adjective endings with definite articles" -> listOf("Der alte Bahnhof wird renoviert. — The old station is being renovated." to "ایستگاه قدیمی در حال بازسازی است.", "Ich besuche die berühmte Stadt. — I am visiting the famous city." to "از شهر مشهور دیدن می‌کنم.")
+    "lassen: having something done" -> listOf("Ich lasse mein Fahrrad reparieren. — I am having my bicycle repaired." to "دوچرخه‌ام را برای تعمیر می‌دهم.", "Wir lassen die Küche renovieren. — We are having the kitchen renovated." to "آشپزخانه را برای بازسازی می‌سپاریم.")
+    "Indirect questions with W-words" -> listOf("Kannst du mir sagen, wo der Bahnhof ist? — Can you tell me where the station is?" to "می‌توانی بگویی ایستگاه کجاست؟", "Ich weiß nicht, wann der Film beginnt. — I do not know when the film starts." to "نمی‌دانم فیلم چه زمانی شروع می‌شود.")
+    "Yes/no indirect questions with ob" -> listOf("Weißt du, ob der Laden geöffnet ist? — Do you know whether the shop is open?" to "می‌دانی فروشگاه باز است یا نه؟", "Er fragt, ob wir Zeit haben. — He asks whether we have time." to "او می‌پرسد آیا وقت داریم یا نه.")
+    "Possessive forms dein and Ihr" -> listOf("Ist das dein Schlüssel? — Is that your key?" to "آیا این کلید توست؟", "Wie lautet Ihr Familienname? — What is your surname? (formal)" to "نام خانوادگی شما چیست؟ (رسمی)")
+    "Wem and wen; dative and accusative" -> listOf("Wem schreibst du? — Ich schreibe meiner Mutter. — Whom are you writing to? My mother." to "به چه کسی نامه می‌نویسی؟ به مادرم.", "Wen besuchst du? — Ich besuche meinen Onkel. — Whom are you visiting? My uncle." to "به دیدن چه کسی می‌روی؟ عمویم.")
+    "Present passive: werden + Partizip II" -> listOf("Die Straße wird repariert. — The street is being repaired." to "خیابان در حال تعمیر است.", "Die Briefe werden heute verschickt. — The letters are being sent today." to "نامه‌ها امروز فرستاده می‌شوند.")
+    "an, in, auf: location and destination" -> listOf("Das Bild hängt an der Tür. — The picture is hanging on the door." to "تابلو به در آویزان است.", "Wir gehen in den Supermarkt. — We are going into the supermarket." to "به داخل سوپرمارکت می‌رویم.")
+    "aus, von and bis zu" -> listOf("Ich komme vom Arzt. — I am coming from the doctor." to "از مطب پزشک می‌آیم.", "Gehen Sie bitte bis zur Ampel. — Please go as far as the traffic light." to "لطفاً تا چراغ راهنمایی بروید.")
+    "Fixed verb-preposition combinations" -> listOf("Sie denkt oft an ihre Familie. — She often thinks about her family." to "او اغلب به خانواده‌اش فکر می‌کند.", "Wir interessieren uns für Musik. — We are interested in music." to "ما به موسیقی علاقه‌مندیم.")
+    "wo(r)- questions and da(r)- answers" -> listOf("Wofür interessierst du dich? — Dafür interessiere ich mich. — What are you interested in? I am interested in that." to "به چه چیزی علاقه داری؟ به آن علاقه دارم.", "Wovon erzählt er? — Davon erzählt er oft. — What is he talking about? He often talks about that." to "او دربارهٔ چه چیزی صحبت می‌کند؟ اغلب دربارهٔ آن صحبت می‌کند.")
+    "für + accusative: duration" -> listOf("Wir mieten die Wohnung für ein Jahr. — We are renting the apartment for one year." to "آپارتمان را برای یک سال اجاره می‌کنیم.", "Sie bleibt für drei Tage in Köln. — She is staying in Cologne for three days." to "او برای سه روز در کلن می‌ماند.")
+    else -> emptyList()
+}
+
 @Composable
 private fun GrammarStructureCard(title: String, fa: Boolean) {
     val frame = grammarFrame(title) ?: return
@@ -421,7 +473,9 @@ private fun PrepositionVisual(fa: Boolean) {
             val paragraphs = explanation.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
             if (paragraphs.isNotEmpty()) LessonParagraph(paragraphs.first(), fa, Modifier.padding(top = 10.dp))
             GrammarStructureCard(section.titleEn, fa)
-            val examples = if (fa) section.examplesFa else section.examplesEn
+            val baseExamples = if (fa) section.examplesFa else section.examplesEn
+            val addedExamples = additionalExamples(section.titleEn).map { if (fa) it.second else it.first }
+            val examples = baseExamples + addedExamples
             examples.take(2).forEach { ExampleCard(it, fa) }
             paragraphs.drop(1).forEach { LessonParagraph(it, fa, Modifier.padding(top = 10.dp)) }
             if (section.titleEn.contains("two-way prepositions", ignoreCase = true) || section.titleEn.contains("position and placement", ignoreCase = true)) {
