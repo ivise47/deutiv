@@ -209,7 +209,7 @@ private fun grammarCell(value: String, fa: Boolean): String {
                         }
                         table.rows.forEachIndexed { rowIndex, row ->
                             Row(Modifier.fillMaxWidth().background(if (rowIndex % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f))) {
-                                row.forEach { Text(it, Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
+                                row.forEach { Text(grammarCell(it, fa), Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
@@ -220,7 +220,7 @@ private fun grammarCell(value: String, fa: Boolean): String {
             val examples = if (fa) section.examplesFa else section.examplesEn
             examples.forEach { example ->
                 Card(Modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                    Text(example, Modifier.padding(12.dp), lineHeight = 23.sp)
+                    LessonParagraph(example, fa, Modifier.padding(12.dp))
                 }
             }
         }
