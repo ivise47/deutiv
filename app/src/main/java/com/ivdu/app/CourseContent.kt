@@ -684,3 +684,5 @@ qa("Choose the correct response: Worauf freust du dich?","پاسخ درست را
 qa("Choose the correct dative plural location phrase.","عبارت مکانی داتیو جمع را انتخاب کن.",listOf("in die Bergen","in den Bergen","in dem Berge","in der Bergen"),1,"Dative plural uses den Bergen.","داتیو جمع به شکل in den Bergen می‌آید.")
 )))
 )
+
+// Quiz banks are localized for Persian and English and sized per lesson difficulty.
