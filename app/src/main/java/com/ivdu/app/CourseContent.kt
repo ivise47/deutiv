@@ -10,7 +10,58 @@ private fun sec(te:String,tf:String,en:String,fa:String,ee:List<String>,ff:List<
 private fun q(en:String,fa:String,opts:List<String>,fopts:List<String>,a:Int,why:String,fwhy:String)=Question(en,fa,opts,fopts,a,why,fwhy)
 
 
-private fun qa(en:String,fa:String,opts:List<String>,a:Int,why:String,fwhy:String)=q(en,fa,opts,opts,a,why,fwhy)
+private fun quizOptionFa(value:String):String = when(value) {
+    "Dative" -> "داتیو"
+    "Accusative" -> "آکوزاتیو"
+    "Genitive" -> "گنیتیو"
+    "Nominative" -> "نومیناتیو"
+    "Nominative subject" -> "فاعل نومیناتیو"
+    "Dative recipient" -> "گیرندهٔ داتیو"
+    "Accusative object" -> "مفعول آکوزاتیو"
+    "Accusative thing given" -> "چیز داده‌شده در آکوزاتیو"
+    "Reason" -> "دلیل"
+    "Consequence" -> "نتیجه"
+    "Condition" -> "شرط"
+    "Contrast" -> "تضاد"
+    "Position 1" -> "جایگاه اول"
+    "Position 2" -> "جایگاه دوم"
+    "At the end" -> "در انتهای جمله"
+    "Immediately after weil" -> "بلافاصله پس از weil"
+    "After the subject always" -> "همیشه پس از فاعل"
+    "After the comma only" -> "فقط پس از ویرگول"
+    "Before lassen" -> "پیش از lassen"
+    "After the object but before the subject" -> "پس از مفعول و پیش از فاعل"
+    "To be interested in" -> "علاقه‌مند بودن به"
+    "To complain about" -> "شکایت کردن از"
+    "To wait for" -> "منتظر بودن"
+    "To dream of" -> "خوابِ چیزی را دیدن"
+    "A subordinate content clause" -> "جملهٔ وابستهٔ محتوایی"
+    "A question" -> "یک پرسش"
+    "A command" -> "یک دستور"
+    "A comparison" -> "یک مقایسه"
+    "It marks possession/association." -> "مالکیت یا ارتباط را نشان می‌دهد."
+    "It always marks movement." -> "همیشه حرکت را نشان می‌دهد."
+    "It is only used with people." -> "فقط برای اشخاص به‌کار می‌رود."
+    "It replaces accusative." -> "جایگزین آکوزاتیو می‌شود."
+    "It always becomes dative." -> "همیشه به داتیو تبدیل می‌شود."
+    "It is often omitted or can be expressed with von." -> "اغلب حذف می‌شود یا می‌توان آن را با von بیان کرد."
+    "It becomes accusative." -> "به آکوزاتیو تبدیل می‌شود."
+    "It becomes the participle." -> "به Partizip تبدیل می‌شود."
+    "It disappears always" -> "همیشه حذف می‌شود"
+    "It becomes nominative subject" -> "به فاعل نومیناتیو تبدیل می‌شود"
+    "It becomes dative" -> "به داتیو تبدیل می‌شود"
+    "It stays accusative" -> "در آکوزاتیو باقی می‌ماند"
+    "It becomes nominative." -> "به نومیناتیو تبدیل می‌شود."
+    "It is often omitted." -> "اغلب حذف می‌شود."
+    "It becomes the subject." -> "به فاعل تبدیل می‌شود."
+    "It is always required." -> "همیشه ضروری است."
+    "The infinitive goes to the end." -> "مصدر به انتهای جمله می‌رود."
+    "The verb goes to position 1." -> "فعل به جایگاه اول می‌رود."
+    "The verb stays in position 2." -> "فعل در جایگاه دوم می‌ماند."
+    "The verb is omitted." -> "فعل حذف می‌شود."
+    else -> value
+}
+private fun qa(en:String,fa:String,opts:List<String>,a:Int,why:String,fwhy:String)=q(en,fa,opts,opts.map(::quizOptionFa),a,why,fwhy)
 
 internal val courseLessons = listOf(
 Lesson(1,"Starten wir!","شروع کنیم!",listOf(
