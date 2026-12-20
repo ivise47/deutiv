@@ -113,7 +113,7 @@ qa("Where does the conjugated verb go after weil?","فعل صرف‌شده پس 
 qa("Choose the correct clause.","جملهٔ درست را انتخاب کن.",listOf("..., weil ich bin müde.","..., weil ich müde bin.","..., weil bin ich müde.","..., weil müde ich bin."),1,"The conjugated verb bin is last in the weil-clause.","فعل صرف‌شدهٔ bin در انتهای جملهٔ weil قرار می‌گیرد."),
 qa("Complete: Ich ___ gestern viel gelernt.","کامل کن: Ich ___ gestern viel gelernt.",listOf("bin","habe","ist","sein"),1,"Lernen forms Perfekt with haben.","lernen در Perfekt با haben می‌آید."),
 qa("Which sentence uses a separable verb correctly?","کدام جمله فعل جداشدنی را درست به‌کار برده است؟",listOf("Ich aufstehe früh.","Ich stehe früh auf.","Ich stehe auf früh.","Auf ich stehe früh."),1,"In a main clause the prefix moves to the end.","در جملهٔ اصلی پیشوند فعل جداشدنی به انتهای جمله می‌رود.")
-))),
+)),
 Lesson(2,"Gut aussehen","خوش‌قیافه بودن",listOf(
 sec("Demonstrative articles: dieser / diese / dieses","حروف اشارهٔ dieser / diese / dieses",
 """Dieser means this and diese can mean this or these. It behaves like a definite article and changes with gender, number and case. In nominative: dieser Mann, dieses Kind, diese Frau, diese Leute. In accusative the masculine form becomes diesen; neuter, feminine and plural keep dieses/diese. Use dieser to point to a particular person or thing, often with emphasis or contrast.
@@ -161,7 +161,7 @@ qa("Choose the equality structure.","ساختار برابری را انتخاب
 qa("What is the superlative of gern?","حالت عالیِ gern چیست؟",listOf("am gernsten","am liebsten","am besten","liebersten"),1,"Gern is irregular: gern, lieber, am liebsten.","gern بی‌قاعده است: gern، lieber، am liebsten."),
 qa("Complete: Du ___ heute müde aus.","کامل کن: Du ___ heute müde aus.",listOf("seht","sieht","siehst","sehen"),2,"Aussehen changes its stem vowel: du siehst ... aus.","فعل aussehen در دوم‌شخص مفرد تغییر واکه دارد: du siehst ... aus."),
 qa("Choose the correctly capitalized nationality noun.","اسم ملیت با حروف بزرگ و کوچک درست را انتخاب کن.",listOf("Sie ist deutsche.","Sie ist Deutsche.","Sie ist Deutsche Sprache.","Sie ist deutsche Frau."),1,"A nationality noun for a person is capitalized: Deutsche.","اسم ملیت برای شخص با حرف بزرگ نوشته می‌شود: Deutsche.")
-))),
+)),
 Lesson(3,"Familie und Freunde","خانواده و دوستان",listOf(
 sec("Regular verbs in the Präteritum","فعل‌های باقاعده در Präteritum",
 """Präteritum is a simple past tense used especially in written narratives, reports and storytelling. In spoken German, Perfekt is often preferred for many full verbs, but Präteritum is very common with sein, haben and modal verbs. Regular (weak) verbs form the past by adding -te to the stem and then the personal endings. For sagen, remove -en to get sag-, then add -te: ich sagte.
@@ -211,7 +211,7 @@ qa("Choose the correct sentence with aussehen.","جملهٔ درست با ausseh
 qa("What is the comparative of warm?","حالت تفضیلی warm چیست؟",listOf("warmer","wärmer","am wärmsten","warmsten"),1,"Warm takes an umlaut: wärmer.","warm اوملاوت می‌گیرد: wärmer."),
 qa("Which phrase means 'as tall as'?","کدام عبارت یعنی «به اندازهٔ ... قدبلند»؟",listOf("größer als","so groß wie","am größten","mehr groß"),1,"Use so groß wie for equality.","برای برابری از so groß wie استفاده می‌شود."),
 qa("Choose the correct form of this neuter noun.","شکل درست برای این اسم خنثی را انتخاب کن.",listOf("dieser Buch","dieses Buch","diese Buch","diesen Buch"),1,"Neuter nominative is dieses Buch.","نومیناتیو خنثی dieses Buch است.")
-))),
+)),
 Lesson(4,"Die Ferienwohnung","آپارتمان تعطیلات",listOf(
 sec("Two-way prepositions: WO? and WOHIN?","حروف اضافهٔ دوحالته: کجا و به کجا؟",
 """The two-way prepositions are an, auf, hinter, in, neben, über, unter, vor and zwischen. They take dative when describing a fixed location (WO? = where?) and accusative when expressing a destination or change of position (WOHIN? = where to?). The deciding factor is the meaning, not merely whether a verb describes physical movement.
@@ -255,7 +255,7 @@ qa("Choose the correct masculine dative form of euer.","شکل داتیو مذک
 qa("Complete: Der Schrank steht ___ Wohnzimmer.","کامل کن: Der Schrank steht ___ Wohnzimmer.",listOf("ins","im","in den","in das"),1,"Im is in + dem and describes location.","im کوتاه‌شدهٔ in + dem و برای مکان است."),
 qa("Choose the correct verb for putting a book flat on a surface.","برای گذاشتن افقی کتاب روی سطح، کدام فعل مناسب است؟",listOf("stehen","stellen","legen","liegen"),2,"Legen means to lay/place something horizontally.","legen یعنی چیزی را به‌صورت افقی گذاشتن."),
 qa("Choose the correct plural accusative phrase.","عبارت آکوزاتیو جمع درست را انتخاب کن.",listOf("zwischen den Stühle","zwischen die Stühle","zwischen der Stühle","zwischen das Stühle"),1,"Destination with plural nouns uses accusative die.","مقصد با اسم جمع آکوزاتیو die می‌گیرد.")
-))),
+)),
 Lesson(5,"Guten Appetit","نوش جان",listOf(
 sec("Indefinite pronouns: einer, eins, eine, welche","ضمیرهای نامعین: einer، eins، eine، welche",
 """Ein-forms and welche can replace a noun that is already known from context, avoiding repetition. The form must match the gender, number and case of the missing noun. In nominative: masculine einer, neuter eins, feminine eine, plural welche. In accusative: masculine einen, neuter eins, feminine eine, plural welche. The masculine accusative ending -en is especially important.
@@ -288,7 +288,7 @@ qa("Choose the correct sentence with an infinitive.","جملهٔ درست دار
 qa("Which pronoun replaces plural glasses?","کدام ضمیر جایگزین اسم جمعِ لیوان‌ها می‌شود؟",listOf("einer","eins","eine","welche"),3,"Plural items are replaced by welche.","برای جایگزینی اسم جمع از welche استفاده می‌شود."),
 qa("Complete: ___ Sie mir helfen?","کامل کن: ___ Sie mir helfen?",listOf("Könnten","Könntest","Könnte","Könnt"),0,"The polite Sie form is könnten.","شکل مؤدبانه برای Sie، یعنی könnten است."),
 qa("Choose the correct feminine accusative pronoun for a bag.","ضمیر آکوزاتیو مؤنث برای یک کیف را انتخاب کن.",listOf("einen","eins","eine","einer"),2,"Feminine accusative is eine.","آکوزاتیو مؤنث eine است.")
-))),
+)),
 Lesson(6,"Trends & mehr","ترندها و موضوعات بیشتر",listOf(
 sec("Reflexive verbs and pronouns","فعل‌ها و ضمیرهای انعکاسی",
 """A reflexive verb is used with a reflexive pronoun that refers back to the subject. The pronoun changes with the subject: ich mich, du dich, er/sie/es sich, wir uns, ihr euch, sie/Sie sich. Many everyday German verbs are reflexive and should be learned with the pronoun: sich freuen, sich ärgern, sich erinnern, sich fühlen, sich beschweren, sich setzen, sich interessieren, sich informieren, sich verlieben.
@@ -348,7 +348,7 @@ qa("Choose the correct form: in ___ Haus.","شکل درست را انتخاب ک
 qa("Which word formation is correct? wohnen →","کدام اسم‌سازی درست است؟ wohnen →",listOf("der Wohner","die Wohnung","das Wohnenung","die Wohn"),1,"The suffix -ung commonly forms feminine nouns.","پسوند -ung معمولاً اسم مؤنث می‌سازد."),
 qa("Choose the correct da-compound for über.","ترکیب da درست برای über را انتخاب کن.",listOf("daran","darauf","darüber","davon"),2,"Da + über becomes darüber.","da + über به darüber تبدیل می‌شود."),
 qa("Choose the correct question about a person: Who are you waiting for?","پرسش درست دربارهٔ شخص را انتخاب کن: منتظر چه کسی هستی؟",listOf("Worauf wartest du?","Auf wen wartest du?","Darauf wartest du?","Wem wartest du?"),1,"For a person, use the preposition plus wen/wem, not wo-compounds.","برای شخص از حرف اضافه به‌همراه wen یا wem استفاده می‌شود، نه ترکیب wo.")
-))),
+)),
 Lesson(7,"Schule und Beruf","مدرسه و شغل",listOf(
 sec("ohne + accusative; mit + dative","ohne + آکوزاتیو؛ mit + داتیو",
 """Prepositions determine the case of the noun phrase that follows. Ohne (without) always takes accusative; mit (with/by means of) takes dative. Masculine accusative: ohne meinen Laptop; masculine dative: mit meinem Laptop. Neuter: ohne mein Büro / mit meinem Büro. Feminine: ohne meine Familie / mit meiner Familie. Plural: ohne meine Freunde / mit meinen Freunden.
@@ -393,7 +393,7 @@ qa("Where does the verb go in a wenn-clause?","فعل در جملهٔ wenn کج�
 qa("What does dass introduce?","dass چه نوع جمله‌ای را معرفی می‌کند؟",listOf("A subordinate content clause","A question","A command","A comparison"),0,"Dass introduces a subordinate clause expressing content or a statement.","dass جملهٔ وابستهٔ محتوایی یا گزارشی می‌سازد."),
 qa("Choose the correct sentence.","جملهٔ درست را انتخاب کن.",listOf("Ich glaube, dass er kommt.","Ich glaube, dass kommt er.","Ich glaube, dass er kommen.","Ich glaube dass, er kommt."),0,"After dass, the conjugated verb goes to the end and a comma is used.","پس از dass فعل صرف‌شده به انتها می‌رود و ویرگول لازم است."),
 qa("Choose the correct Präteritum of dürfen for ich.","Präteritum درست dürfen برای ich کدام است؟",listOf("durfte","dürfte","durften","durftest"),0,"The past form is durfte; dürfte is Konjunktiv II.","گذشته durfte است؛ dürfte حالت Konjunktiv II است.")
-))),
+)),
 Lesson(8,"Gesundheit und Glück","سلامتی و خوشبختی",listOf(
 sec("Time: bis and von ... bis","زمان: bis و von ... bis",
 """Bis means until/up to and marks an endpoint in time or space. Von ... bis means from ... to and gives both the starting point and endpoint. Time expressions often appear without an article: von Montag bis Freitag, von 9 bis 17 Uhr. When an article or preposition is required by the expression, keep its normal case.
@@ -441,7 +441,7 @@ qa("Complete: eine schön___ Frau.","کامل کن: eine schön___ Frau.",listOf
 qa("Which form is the superlative of jung?","حالت عالی jung کدام است؟",listOf("jünger","am jüngsten","am jungsten","am jüngerer"),1,"The superlative is am jüngsten.","حالت عالی am jüngsten است."),
 qa("Choose the correct Präteritum contrast.","تفاوت درست را انتخاب کن.",listOf("war = wish; wäre = past","war = past; wäre = wish","both mean past","both are present"),1,"War is past; wäre is Konjunktiv II.","war گذشته و wäre حالت Konjunktiv II است."),
 qa("Choose the correct plural adjective phrase.","عبارت صفتی جمع درست را انتخاب کن.",listOf("schöner Menschen","schöne Menschen","schönen Menschen","schönes Menschen"),1,"Plural nominative without an indefinite article takes -e.","جمع نومیناتیو بدون آرتیکل نامعین پسوند e می‌گیرد.")
-))),
+)),
 Lesson(9,"Freie Zeit","اوقات فراغت",listOf(
 sec("dann and main-clause word order","dann و ترتیب جملهٔ اصلی",
 """Dann means then/after that and links events in sequence. It is an adverb, not a subordinating conjunction. When dann is placed first, it occupies position 1 and the conjugated verb must come in position 2; the subject follows the verb: Dann komme ich. / Dann sehen wir die Nachrichten. This is the same inversion used with heute, deshalb and other fronted elements.
@@ -494,7 +494,7 @@ qa("Choose the correct sentence with dann.","جملهٔ درست با dann را 
 qa("Complete: Ich kaufe ___ Mutter eine Kamera.","کامل کن: Ich kaufe ___ Mutter eine Kamera.",listOf("meine","meiner","meinen","mein"),1,"The person receiving/buying for is dative feminine: meiner Mutter.","شخص دریافت‌کننده داتیو مؤنث است: meiner Mutter."),
 qa("Choose the correct accusative pronoun for das Buch.","ضمیر آکوزاتیو درست برای das Buch کدام است؟",listOf("ihm","es","ihn","ihr"),1,"Das Buch is neuter, so the accusative pronoun is es.","das Buch خنثی است؛ ضمیر آکوزاتیو آن es است."),
 qa("Choose the correct dative adjective ending.","پسوند صفت درست در داتیو را انتخاب کن.",listOf("mit einem kleinEN Koffer","mit einem kleinER Koffer","mit einem kleinES Koffer","mit einem kleinE Koffer"),0,"Dative adjective endings in this pattern are -en.","پسوند صفت در این الگوی داتیو en است.")
-))),
+)),
 Lesson(10,"So macht es Spaß!","این‌طوری لذت‌بخش است!",listOf(
 sec("aus + dative: material and origin","aus + داتیو: جنس و مبدأ",
 """Aus takes dative. It can describe the material something is made of or the place someone comes from. Material: aus Holz, aus Papier, aus Glas, aus Plastik, aus Wolle. Origin: aus Italien, aus der Schule, aus dem Haus. The article changes according to dative: aus dem Haus, aus der Stadt, aus den Bergen.
@@ -554,7 +554,7 @@ qa("Which article is used in feminine genitive?","در گنیتیو مؤنث ک�
 qa("Complete: Ich lasse meine Uhr ___.","کامل کن: Ich lasse meine Uhr ___.",listOf("repariert","reparieren","repariere","reparierst"),1,"After lassen, the second verb is infinitive.","پس از lassen فعل دوم به‌صورت مصدر می‌آید."),
 qa("Choose the correct phrase: über ___ Freund.","عبارت درست را انتخاب کن: über ___ Freund.",listOf("meinem","meinen","mein","meines"),1,"Über meaning about takes accusative; masculine is meinen Freund.","über به معنی دربارهٔ آکوزاتیو می‌گیرد؛ مذکر meinen Freund است."),
 qa("Which statement about genitive is correct?","کدام گزاره دربارهٔ گنیتیو درست است؟",listOf("It marks possession/association.","It always marks movement.","It is only used with people.","It replaces accusative."),0,"Genitive commonly expresses possession or association.","گنیتیو معمولاً مالکیت یا ارتباط را بیان می‌کند.")
-))),
+)),
 Lesson(11,"Welt im Wandel","جهان در حال تغییر",listOf(
 sec("Indirect questions with W-words","پرسش‌های غیرمستقیم با کلمات پرسشی",
 """An indirect question embeds a question inside another sentence. It is often more polite or less direct. Keep the question word (was, wer, wie, wo, wann, warum) and move the conjugated verb to the end of the indirect clause. Direct: Was kostet das? Indirect: Wissen Sie, was das kostet? The introductory main clause keeps normal main-clause word order.
@@ -619,7 +619,7 @@ qa("Which word is used for 'whether' in an indirect question?","برای «آی�
 qa("Choose the correct nominative formal possessive.","شکل نومیناتیو ملکی رسمی درست را انتخاب کن.",listOf("Ihren Wagen","Ihr Wagen","Ihrem Wagen","Ihre Wagen"),1,"Nominative masculine formal possessive is Ihr Wagen.","ملکی رسمی مذکر در نومیناتیو Ihr Wagen است."),
 qa("What happens to the active subject in a basic passive sentence?","فاعل جملهٔ معلوم در جملهٔ مجهول ساده چه می‌شود؟",listOf("It always becomes dative.","It is often omitted or can be expressed with von.","It becomes accusative.","It becomes the participle."),1,"The agent is often omitted; when stated, von can introduce it.","انجام‌دهنده اغلب حذف می‌شود و در صورت ذکر می‌تواند با von بیاید."),
 qa("Choose the correct passive of Jemand sortiert die Briefe.","مجهول درست Jemand sortiert die Briefe را انتخاب کن.",listOf("Die Briefe werden sortiert.","Die Briefe wird sortiert.","Jemand werden sortiert.","Die Briefe sortieren werden."),0,"Die Briefe is plural and becomes the passive subject.","Die Briefe جمع است و فاعل جملهٔ مجهول می‌شود.")
-))),
+)),
 Lesson(12,"Ab in den Urlaub","بزن بریم تعطیلات",listOf(
 sec("an, in, auf: location and destination","an، in، auf: مکان و مقصد",
 """This lesson revises the two-way prepositions an, in and auf. Dative answers WO? (where is someone/something?) and accusative answers WOHIN? (where is someone going?). Learn common location/destination pairs: am See → an den See; im Süden → in den Süden; am Meer → ans Meer; im Ausland → ins Ausland; auf dem Land → aufs Land; in der Stadt → in die Stadt; auf der Insel → auf die Insel; in den Bergen → in die Berge.
@@ -682,7 +682,7 @@ qa("Which phrase means 'up to the intersection'?","کدام عبارت یعنی 
 qa("Choose the correct wo(r)- form for über.","شکل درست wo(r)- برای über را انتخاب کن.",listOf("woran","worauf","worüber","wofür"),2,"Wo + über becomes worüber.","wo + über به worüber تبدیل می‌شود."),
 qa("Choose the correct response: Worauf freust du dich?","پاسخ درست را انتخاب کن: Worauf freust du dich?",listOf("Darauf freue ich mich.","Daran freue ich mich.","Dafür freue ich mich.","Worauf freue ich mich."),0,"The answer referring to the holiday/thing is darauf.","برای اشاره به آن چیز از darauf استفاده می‌شود."),
 qa("Choose the correct dative plural location phrase.","عبارت مکانی داتیو جمع را انتخاب کن.",listOf("in die Bergen","in den Bergen","in dem Berge","in der Bergen"),1,"Dative plural uses den Bergen.","داتیو جمع به شکل in den Bergen می‌آید.")
-)))
+    )),
 )
 
 // Quiz banks are localized for Persian and English and sized per lesson difficulty.
