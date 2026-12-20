@@ -178,6 +178,22 @@ private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Mod
                     }
                 }
             }
+            section.extraTables.forEach { table ->
+                Card(Modifier.fillMaxWidth().padding(top = 10.dp), shape = RoundedCornerShape(13.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                    Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(if (fa) table.titleFa else table.titleEn, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 4.dp, top = 3.dp))
+                        Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(8.dp))) {
+                            table.headers.forEach { Text(it, Modifier.weight(1f).padding(8.dp), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
+                        }
+                        table.rows.forEachIndexed { rowIndex, row ->
+                            Row(Modifier.fillMaxWidth().background(if (rowIndex % 2 == 0) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f))) {
+                                row.forEach { Text(it, Modifier.weight(1f).padding(8.dp), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
+                            }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        }
+                    }
+                }
+            }
             Text(if (fa) "مثال‌ها" else "Examples", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 13.dp))
             val examples = if (fa) section.examplesFa else section.examplesEn
             examples.forEach { example ->
@@ -202,7 +218,12 @@ private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Mod
         qs.forEachIndexed { i, q ->
             Card(Modifier.fillMaxWidth().padding(top = 13.dp), shape = RoundedCornerShape(15.dp)) {
                 Column(Modifier.padding(14.dp)) {
-                    Text(if (fa) "سؤال ${i + 1}" else "Question ${i + 1}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    Text(
+                        if (q.isReview) { if (fa) "مرور ترکیبی · سؤال ${i + 1}" else "Cumulative review · Question ${i + 1}" }
+                        else { if (fa) "سؤال اختصاصی درس · ${i + 1}" else "Lesson topic · Question ${i + 1}" },
+                        color = if (q.isReview) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
                     Text(if (fa) q.fa else q.en, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(vertical = 8.dp))
                     val options = if (fa) q.optionsFa else q.optionsEn
                     options.forEachIndexed { j, option ->
