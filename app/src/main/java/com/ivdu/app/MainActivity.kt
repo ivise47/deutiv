@@ -167,11 +167,37 @@ private fun DeutivApp() {
 }
 @Composable
 private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Modifier) {
-    Text(value, modifier = modifier.fillMaxWidth(), lineHeight = 29.sp, textAlign = TextAlign.Start,
-        style = MaterialTheme.typography.bodyLarge.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default,
-            textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
+    val rulePattern = Regex("[A-Za-zÄÖÜäöüß0-9_-]+\\s*(?:→|/|↔)\\s*[A-Za-zÄÖÜäöüß0-9_-]+(?:[،,]\\s*[A-Za-zÄÖÜäöüß0-9_-]+\\s*(?:→|/|↔)\\s*[A-Za-zÄÖÜäöüß0-9_-]+)*")
+    val matches = rulePattern.findAll(value).toList()
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        if (matches.isEmpty()) {
+            Text(value, lineHeight = 29.sp, textAlign = TextAlign.Start,
+                style = MaterialTheme.typography.bodyLarge.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default,
+                    textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
+        } else {
+            var cursor = 0
+            matches.forEach { match ->
+                if (match.range.first > cursor) {
+                    Text(value.substring(cursor, match.range.first), lineHeight = 29.sp, textAlign = TextAlign.Start,
+                        style = MaterialTheme.typography.bodyLarge.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default,
+                            textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
+                }
+                Card(shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))) {
+                    Text(match.value, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+                        fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold,
+                        textDirection = TextDirection.ContentOrLtr, textAlign = TextAlign.Start)
+                }
+                cursor = match.range.last + 1
+            }
+            if (cursor < value.length) {
+                Text(value.substring(cursor), lineHeight = 29.sp, textAlign = TextAlign.Start,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default,
+                        textDirection = if (fa) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr))
+            }
+        }
+    }
 }
-
 private data class GrammarFrame(val formula: String, val fa: String, val en: String)
 
 private fun grammarFrame(title: String): GrammarFrame? {
