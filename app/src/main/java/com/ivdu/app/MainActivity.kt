@@ -186,7 +186,7 @@ private fun LessonParagraph(value: String, fa: Boolean, modifier: Modifier = Mod
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))) {
                     Text(match.value, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
                         fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold,
-                        textDirection = TextDirection.ContentOrLtr, textAlign = TextAlign.Start)
+                        textAlign = TextAlign.Start, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.ContentOrLtr))
                 }
                 cursor = match.range.last + 1
             }
@@ -307,7 +307,8 @@ private fun GrammarStructureCard(title: String, fa: Boolean) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.62f))) {
         Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(if (fa) "قالب و ساختار گرامری" else "Grammar structure", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-            Text(frame.formula, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, textDirection = TextDirection.ContentOrLtr, lineHeight = 24.sp)
+            Text(frame.formula, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, lineHeight = 24.sp,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.ContentOrLtr))
             Text(if (fa) frame.fa else frame.en, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default), lineHeight = 25.sp)
         }
     }
