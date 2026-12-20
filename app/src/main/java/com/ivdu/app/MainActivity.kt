@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.SpanStyle
@@ -31,6 +33,11 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+private val DeutivPersianFont = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold)
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { DeutivApp() } }
@@ -48,7 +55,10 @@ private fun DeutivApp() {
     BackHandler(enabled = true) { (context as? Activity)?.finish() }
     val scheme = if (dark) darkColorScheme(primary = Color(0xFF8CB8D8), onPrimary = Color(0xFF10263A), secondary = Color(0xFF83BDB6), background = Color(0xFF111A25), surface = Color(0xFF1B2735), surfaceVariant = Color(0xFF263545), primaryContainer = Color(0xFF29445A), secondaryContainer = Color(0xFF29433F)) else lightColorScheme(primary = Color(0xFF244C72), secondary = Color(0xFF397F7A), background = Color(0xFFF5F7F8), surface = Color.White, primaryContainer = Color(0xFFE6EEF4), secondaryContainer = Color(0xFFE7F1EF))
     MaterialTheme(colorScheme = scheme) {
-        CompositionLocalProvider(LocalLayoutDirection provides if (fa) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+        CompositionLocalProvider(
+            LocalLayoutDirection provides if (fa) LayoutDirection.Rtl else LayoutDirection.Ltr,
+            LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = if (fa) DeutivPersianFont else FontFamily.Default)
+        ) {
             Scaffold(bottomBar = {
                 NavigationBar {
                     NavigationBarItem(page != "settings", { page = "home" }, icon = { Icon(Icons.Default.MenuBook, null) }, label = { Text(if (fa) "درس‌ها" else "Lessons") })
