@@ -348,7 +348,12 @@ private fun sectionExamples(te: String): Pair<List<String>, List<String>> {
 }
 private fun sec(te:String,tf:String,en:String,fa:String,ee:List<String>,ff:List<String>,h:List<String> = emptyList(),r:List<List<String>> = emptyList()): GrammarSection {
     val (moreEn, moreFa) = sectionExamples(te)
-    return GrammarSection(te,tf,en,fa,ee + moreEn,ff + moreFa,h,r,sectionTables(te,tf))
+    val focused = sectionTables(te,tf)
+    val reinforcement = listOf(
+        GrammarTable("Build the sentence","الگوی ساخت جمله",listOf("Step","What to do","Example"),listOf(listOf("1","Identify the subject","Ich / du / er ..."),listOf("2","Choose the required form","verb / article / case"),listOf("3","Place the finite verb correctly","Position 2 or clause end"))),
+        GrammarTable("Common checks","مواردی که باید بررسی شوند",listOf("Check","Question to ask","Reminder"),listOf(listOf("Form","Is the ending correct?","Match gender, number and case."),listOf("Word order","Where is the finite verb?","Main and subordinate clauses differ."),listOf("Meaning","Does the preposition fit?","Learn fixed verb-preposition pairs.")))
+    )
+    return GrammarSection(te,tf,en,fa,ee + moreEn,ff + moreFa,h,r,focused + reinforcement)
 }
 private fun q(en:String,fa:String,opts:List<String>,fopts:List<String>,a:Int,why:String,fwhy:String)=Question(en,fa,opts,fopts,a,why,fwhy)
 
