@@ -747,7 +747,7 @@ qa("Complete: Als Kind ___ ich lange draußen spielen. (dürfen)","کامل کن
 qa("Which sentence gives advice rather than a direct command?","کدام جمله توصیه می‌کند و دستور مستقیم نیست؟",listOf("Schlaf mehr!","Du solltest mehr schlafen.","Du schläfst mehr!","Mehr schlafen!"),1,"Solltest expresses softer advice.","solltest توصیه‌ای ملایم‌تر و غیرمستقیم بیان می‌کند."),
 qa("Choose the correct opposite pair.","جفت متضاد درست را انتخاب کن.",listOf("freundlich – unfreundlich","freundlich – freundlich","praktisch – sympathisch","glücklich – freundlich"),0,"Un- forms the opposite of freundlich.","با افزودن un- متضاد freundlich ساخته می‌شود."),
 qa("Choose the correct sentence with an adjective after sein.","جملهٔ درست با صفت پس از sein را انتخاب کن.",listOf("Er ist unfreundlich.","Er ist unfreundlicher.","Er unfreundlich ist.","Er ist unfreundliche."),0,"An adjective after sein has no ending.","صفت پس از sein پسوند نمی‌گیرد.")
-))),
+)),
 Lesson(4,"Die Ferienwohnung","آپارتمان تعطیلات",listOf(
 sec("Two-way prepositions: WO? and WOHIN?","حروف اضافهٔ دوحالته: کجا و به کجا؟",
 """The two-way prepositions are an, auf, hinter, in, neben, über, unter, vor and zwischen. They take dative when describing a fixed location (WO? = where?) and accusative when expressing a destination or change of position (WOHIN? = where to?). The deciding factor is the meaning, not merely whether a verb describes physical movement.
