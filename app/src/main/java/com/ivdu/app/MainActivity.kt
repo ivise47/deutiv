@@ -240,6 +240,16 @@ private fun grammarCell(value: String, fa: Boolean): String {
         "agree with new subject" -> "با فاعل جدید هماهنگ شود"
         "from inside / origin" -> "از داخل / مبدأ"; "from a point/person" -> "از یک نقطه / شخص"
         "feminine" -> "مؤنث"; "often masculine" -> "اغلب مذکر"; "neuter" -> "خنثی"
+        "position verb + Dative" -> "فعلِ بیانگر وضعیت + داتیو"
+        "placement verb + Accusative" -> "فعلِ قراردادن + آکوزاتیو"
+        "the thing owned" -> "چیزِ متعلق به مالک"; "possessed noun + owner" -> "اسمِ متعلق + مالک"
+        "Start" -> "آغاز"; "End" -> "پایان"; "Duration" -> "مدت"; "Continuing period" -> "بازهٔ ادامه‌دار"
+        "von + Dative" -> "von + داتیو"; "bis + time / place" -> "bis + زمان / مکان"
+        "für + Accusative" -> "für + آکوزاتیو"; "seit + Dative" -> "seit + داتیو"
+        "noun in Genitive" -> "اسم در حالت گنیتیو"; "des / der" -> "des / der"
+        "base form" -> "شکل پایه"; "add a noun-forming ending" -> "پسوند اسم‌ساز اضافه کن"
+        "capitalize the noun" -> "اسم را با حرف بزرگ بنویس"; "learn article with noun" -> "آرتیکل را همراه اسم حفظ کن"
+        "Location" -> "مکان ثابت"; "Destination" -> "مقصد / حرکت"; "State" -> "وضعیت"; "Action" -> "عمل / جابه‌جایی"
         else -> value
     }
 }
