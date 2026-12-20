@@ -531,7 +531,9 @@ private fun PrepositionVisual(fa: Boolean) {
     val score = qs.indices.count { answers[it] == qs[it].answer }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp)) {
         Header(if (fa) "آزمون درس ${lesson.number}" else "Lesson ${lesson.number} test", back)
-        Text(if (fa) "${qs.size} سؤال چهارگزینه‌ای" else "${qs.size} multiple-choice questions")
+        val reviewCount = qs.count { it.isReview }
+        val lessonCount = qs.size - reviewCount
+        Text(if (fa) "${qs.size} سؤال چهارگزینه‌ای · ${lessonCount} سؤال اختصاصی · ${reviewCount} سؤال مرور ترکیبی" else "${qs.size} multiple-choice questions · ${lessonCount} lesson questions · ${reviewCount} cumulative review questions")
         qs.forEachIndexed { i, q ->
             Card(Modifier.fillMaxWidth().padding(top = 13.dp), shape = RoundedCornerShape(15.dp)) {
                 Column(Modifier.padding(14.dp)) {
